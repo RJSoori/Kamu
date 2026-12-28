@@ -11,6 +11,7 @@ create extension if not exists pgtap with schema extensions;
 select plan(5);
 
 create schema tests;
+grant usage on schema tests to anon, authenticated;
 
 create function tests.act_as(uid uuid) returns void language plpgsql as $$
 begin
