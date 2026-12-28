@@ -1,0 +1,210 @@
+dish_key,name,category,low_lkr,high_lkr,basis,food101_class
+rc_veg,Vegetable Rice and Curry,Mains,300,1000,published price,
+rc_chicken,Chicken Rice and Curry,Mains,450,1500,published price,
+rc_fish,Fish Rice and Curry,Mains,450,1500,published price,
+lamprais,Chicken Lamprais,Mains,800,2200,estimate,
+kottu_veg,Vegetable Kottu,Mains,400,1200,published price,
+kottu_egg,Egg Kottu,Mains,450,1400,published price,
+kottu_chicken,Chicken Kottu,Mains,600,1800,published price,
+kottu_cheese,Chicken Cheese Kottu,Mains,900,2500,published price,
+kottu_seafood,Seafood Kottu,Mains,950,3000,published price,
+fr_veg,Vegetable Fried Rice,Mains,450,1500,estimate,fried_rice
+fr_chicken,Chicken Fried Rice,Mains,700,2000,published price,fried_rice
+fr_seafood,Seafood Fried Rice,Mains,900,2600,estimate,fried_rice
+nasi,Nasi Goreng,Mains,900,2600,estimate,fried_rice
+hopper_plain,Plain Hopper,Breakfast,40,250,estimate,
+hopper_egg,Egg Hopper,Breakfast,100,450,estimate,
+string_hoppers,String Hopper Set,Breakfast,250,1100,estimate,
+pittu,Pittu with Kiri Hodi,Breakfast,250,1100,estimate,
+kiribath,Kiribath with Lunu Miris,Breakfast,200,900,estimate,
+pol_roti,Pol Roti with Lunu Miris,Breakfast,120,800,estimate,
+paratha,Paratha with Gravy,Breakfast,150,700,estimate,
+paratha_dhal,Paratha with Dhal,Breakfast,130,650,estimate,
+devilled_chicken,Devilled Chicken,Mains,900,2600,estimate,
+devilled_cuttle,Hot Butter Cuttlefish,Starters,1300,3400,estimate,fried_calamari
+black_pork,Black Pork Curry,Mains,1200,3600,estimate,
+polos,Polos Curry with Rice,Mains,600,2200,estimate,
+wattalappam,Wattalappam,Desserts,200,1100,estimate,
+curd,Buffalo Curd and Treacle,Desserts,200,900,estimate,
+fish_bun,Fish Bun,Short Eats,80,270,published price,
+seeni_bun,Seeni Sambol Bun,Short Eats,80,250,published price,
+egg_roll,Egg Roll,Short Eats,90,280,estimate,
+fish_roll,Fish Roll,Short Eats,80,250,published price,
+patty,Chicken Patty,Short Eats,90,270,estimate,
+cutlet,Fish Cutlet,Short Eats,70,230,estimate,
+veg_roti,Vegetable Roti,Short Eats,80,250,estimate,
+samosa,Vegetable Samosa,Short Eats,70,250,published price,samosa
+vade,Ulundu Vade,Short Eats,50,250,estimate,
+isso_vade,Isso Vade,Short Eats,120,400,published price,
+butter_cake,Butter Cake Slice,Desserts,80,450,estimate,
+tea_plain,Plain Tea,Drinks,40,400,published price,
+tea_milk,Milk Tea,Drinks,90,500,published price,
+lime,Fresh Lime Juice,Drinks,150,750,estimate,
+king_coconut,King Coconut,Drinks,150,600,estimate,
+mango_juice,Mango Juice,Drinks,250,950,estimate,
+woodapple,Woodapple Juice,Drinks,200,800,estimate,
+faluda,Faluda,Drinks,300,1000,estimate,
+iced_milo,Iced Milo,Drinks,200,750,estimate,
+soft_drink,Soft Drink,Drinks,120,500,estimate,
+water_melon,Watermelon Juice,Drinks,250,850,estimate,
+masala_dosa,Masala Thosai,Mains,250,950,published price,
+ghee_dosa,Ghee Thosai,Mains,220,900,estimate,
+idli,Idli Set,Breakfast,180,750,estimate,
+veg_thali,Vegetable Thali,Mains,250,1300,published price,
+pongal,Ven Pongal,Breakfast,220,800,estimate,
+veg_biryani,Vegetable Biryani,Mains,600,1800,published price,
+chicken_biryani,Chicken Biryani,Mains,900,2600,published price,
+mutton_biryani,Mutton Biryani,Mains,1200,3400,published price,
+sawan,Chicken Sawan for Six,Sharing,7500,16000,estimate,
+shawarma,Chicken Shawarma,Mains,500,1500,estimate,
+beef_curry,Beef Curry with Roti,Mains,700,2200,estimate,
+butter_chicken,Butter Chicken,Mains,1300,3200,estimate,
+paneer,Paneer Butter Masala,Mains,1200,2900,estimate,
+tandoori,Tandoori Chicken,Mains,1400,3400,estimate,
+naan,Garlic Naan,Sides,250,900,estimate,
+dal_makhani,Dal Makhani,Mains,800,2200,estimate,
+gulab,Gulab Jamun,Desserts,250,1100,estimate,
+lassi,Mango Lassi,Drinks,300,1100,estimate,
+crab_curry,Jaffna Crab Curry,Mains,1500,3500,published price,
+kool,Odiyal Kool,Mains,700,2200,estimate,
+prawn_curry,Prawn Curry,Mains,1000,3200,estimate,
+mutton_poriyal,Mutton Poriyal,Mains,900,2800,estimate,
+vanilla_ice,Vanilla Ice Cream,Desserts,150,850,estimate,ice_cream
+sundae,Special Fruit Sundae,Desserts,400,1500,estimate,ice_cream
+choc_sundae,Chocolate Sundae,Desserts,450,1600,estimate,ice_cream
+milkshake,Chocolate Milkshake,Drinks,400,1500,estimate,
+gelato,Two Scoop Gelato,Desserts,700,1600,estimate,ice_cream
+americano,Americano,Drinks,400,1250,published price,
+cappuccino,Cappuccino,Drinks,440,1300,published price,
+latte,Cafe Latte,Drinks,470,1350,published price,
+flat_white,Flat White,Drinks,600,1300,published price,
+v60,Pour Over Coffee,Drinks,800,1800,estimate,
+iced_latte,Iced Latte,Drinks,650,1450,published price,
+cold_brew,Cold Brew,Drinks,700,1500,estimate,
+matcha,Iced Matcha Latte,Drinks,900,1900,estimate,
+hot_choc,Hot Chocolate,Drinks,600,1560,published price,
+iced_tea,Iced Lemon Tea,Drinks,300,1100,estimate,
+tea_pot,Pot of Single Estate Tea,Drinks,600,1800,estimate,
+high_tea,High Tea for Two,Sharing,4500,12000,estimate,
+scones,Scones with Jam and Cream,Desserts,600,1700,estimate,
+croissant,Butter Croissant,Bakery,290,950,published price,
+pain_choc,Pain au Chocolat,Bakery,420,1150,published price,
+almond_croissant,Almond Croissant,Bakery,800,2050,published price,
+baguette_sand,Chicken Baguette Sandwich,Mains,1100,2300,published price,
+crepe,Lemon Sugar Crepe,Desserts,900,1800,published price,
+macarons,Macaron Box of Four,Desserts,1000,2400,estimate,macarons
+quiche,Mushroom Quiche,Mains,800,1900,estimate,
+cinnamon_roll,Cinnamon Roll,Bakery,420,1150,published price,
+sourdough,Avocado Sourdough Toast,Breakfast,1100,2800,estimate,
+eggs_ben,Eggs Benedict,Breakfast,1400,3000,estimate,eggs_benedict
+pancakes,Banana Pancakes,Breakfast,700,2200,estimate,pancakes
+french_toast,French Toast,Breakfast,900,2300,estimate,french_toast
+waffles,Chocolate Waffles,Desserts,900,2300,estimate,waffles
+smoothie_bowl,Tropical Smoothie Bowl,Breakfast,850,1900,published price,
+granola,Granola with Curd,Breakfast,700,1700,estimate,
+shakshuka,Shakshuka,Breakfast,1300,2700,estimate,
+buddha_bowl,Vegan Grain Bowl,Mains,1400,2900,estimate,
+falafel,Falafel Wrap,Mains,1000,2300,estimate,falafel
+smoothie,Mango Smoothie,Drinks,600,1500,estimate,
+detox,Green Juice,Drinks,600,1500,estimate,
+club,Club Sandwich,Mains,950,2600,estimate,club_sandwich
+grilled_cheese,Grilled Cheese Sandwich,Mains,700,1800,estimate,grilled_cheese_sandwich
+caesar,Chicken Caesar Salad,Mains,1300,3000,estimate,caesar_salad
+choc_cake,Chocolate Cake Slice,Desserts,350,1500,estimate,chocolate_cake
+cheesecake,Baked Cheesecake,Desserts,700,1800,estimate,cheesecake
+carrot_cake,Carrot Cake,Desserts,550,1500,estimate,carrot_cake
+red_velvet,Red Velvet Cake,Desserts,550,1600,estimate,red_velvet_cake
+brownie,Brownie with Ice Cream,Desserts,500,1700,estimate,
+cupcake,Vanilla Cupcake,Desserts,250,900,published price,cup_cakes
+bubble_tea,Bubble Milk Tea,Drinks,600,1500,estimate,
+margherita,Margherita Pizza,Mains,1800,3250,published price,pizza
+pepperoni,Pepperoni Pizza,Mains,2200,3900,published price,pizza
+chicken_pizza,Spicy Chicken Pizza,Mains,2000,3850,published price,pizza
+quattro,Four Cheese Pizza,Mains,2080,4100,published price,pizza
+carbonara,Spaghetti Carbonara,Mains,2080,4180,published price,spaghetti_carbonara
+bolognese,Spaghetti Bolognese,Mains,1900,3700,published price,spaghetti_bolognese
+aglio,Spaghetti Aglio e Olio,Mains,1500,3000,estimate,
+lasagne,Beef Lasagne,Mains,1900,3900,estimate,lasagna
+gnocchi,Gnocchi with Pesto,Mains,2100,4200,estimate,gnocchi
+risotto,Mushroom Risotto,Mains,2200,4600,estimate,risotto
+bruschetta,Tomato Bruschetta,Starters,900,2100,estimate,bruschetta
+garlic_bread,Garlic Bread,Sides,500,1500,estimate,garlic_bread
+tiramisu,Tiramisu,Desserts,900,1900,published price,tiramisu
+panna_cotta,Panna Cotta,Desserts,800,1900,estimate,panna_cotta
+onion_soup,French Onion Soup,Starters,1600,3600,estimate,french_onion_soup
+steak_frites,Steak Frites,Mains,5200,8900,published price,steak
+duck_confit,Duck Confit,Mains,6200,9900,published price,
+coq,Coq au Vin,Mains,4800,8500,published price,
+bouillabaisse,Fish Stew Marseille Style,Mains,5200,9500,published price,
+brulee,Creme Brulee,Desserts,1400,2600,published price,creme_brulee
+tarte,Tarte Tatin,Desserts,1500,2600,published price,
+salmon_nigiri,Salmon Nigiri (2 pcs),Starters,950,1900,published price,sushi
+maki,Salmon Avocado Maki (8 pcs),Mains,1700,3300,published price,sushi
+veg_maki,Avocado Maki (8 pcs),Mains,1100,2400,estimate,sushi
+sashimi,Salmon Sashimi,Starters,2900,5900,published price,sashimi
+ramen_miso,Miso Ramen,Mains,2300,3500,published price,ramen
+ramen_beef,Shoyu Beef Ramen,Mains,2600,3900,published price,ramen
+katsu,Chicken Katsu Curry,Mains,2100,3900,published price,
+teriyaki,Teriyaki Chicken Donburi,Mains,2200,3600,published price,
+gyoza,Chicken Gyoza,Starters,1200,2500,estimate,gyoza
+edamame,Edamame,Starters,700,1700,estimate,edamame
+tempura,Prawn Tempura,Starters,1900,4000,estimate,
+miso_soup,Miso Soup,Starters,500,1400,estimate,miso_soup
+mochi,Mochi Ice Cream,Desserts,800,1900,estimate,
+bibimbap,Bibimbap,Mains,2500,3500,published price,bibimbap
+kimchi_stew,Kimchi Stew,Mains,2700,3900,published price,
+samgyeopsal,Grilled Pork Belly,Mains,3500,5600,published price,
+bulgogi,Beef Bulgogi,Mains,3500,6000,estimate,
+kfc,Korean Fried Chicken,Starters,2200,3700,published price,chicken_wings
+tteokbokki,Tteokbokki,Starters,1700,3000,estimate,
+gimbap,Vegetable Gimbap,Starters,1600,2700,estimate,
+dumplings,Steamed Chicken Dumplings,Starters,900,2300,estimate,dumplings
+spring_rolls,Vegetable Spring Rolls,Starters,600,1700,estimate,spring_rolls
+hot_sour,Hot and Sour Soup,Starters,600,1700,estimate,hot_and_sour_soup
+sweet_sour,Sweet and Sour Chicken,Mains,1300,3100,estimate,
+chilli_crab,Chilli Crab,Mains,3800,9500,estimate,
+noodles,Chicken Chow Mein,Mains,900,2400,estimate,
+kankun,Kankun with Garlic,Sides,600,1700,estimate,
+peking,Peking Duck,Sharing,5500,13000,estimate,peking_duck
+pad_thai,Chicken Pad Thai,Mains,1500,3200,estimate,pad_thai
+tom_yum,Tom Yum Prawn Soup,Starters,1300,3000,estimate,
+green_curry,Thai Green Curry,Mains,1700,3500,estimate,
+som_tam,Green Papaya Salad,Starters,1000,2300,estimate,
+mango_sticky,Mango Sticky Rice,Desserts,900,2100,estimate,
+burger_chicken,Crispy Chicken Burger,Mains,800,2700,estimate,hamburger
+burger_beef,Beef Cheeseburger,Mains,1100,3400,estimate,hamburger
+burger_veg,Spiced Chickpea Burger,Mains,800,2300,estimate,hamburger
+hot_dog,Loaded Hot Dog,Mains,600,1900,estimate,hot_dog
+wings,Spicy Chicken Wings,Starters,1000,2850,published price,chicken_wings
+fries,French Fries,Sides,450,1500,estimate,french_fries
+loaded_fries,Cheese Loaded Fries,Sides,800,2200,estimate,french_fries
+onion_rings,Onion Rings,Sides,600,1500,estimate,onion_rings
+nachos,Loaded Nachos,Starters,1200,3000,estimate,nachos
+tacos,Fish Tacos,Mains,1300,2900,estimate,tacos
+fish_chips,Fish and Chips,Mains,1500,3700,estimate,fish_and_chips
+mixed_grill,Mixed Grill Platter,Sharing,3500,9000,estimate,
+grilled_chicken,Grilled Chicken with Mash,Mains,1600,3900,estimate,
+tuna_steak,Grilled Tuna Steak,Mains,1000,3400,published price,
+seer,Grilled Seer Fish,Mains,1600,4300,estimate,
+prawns_garlic,Garlic Butter Prawns,Mains,2000,5200,estimate,
+seafood_platter,Mixed Seafood Platter,Sharing,5500,16000,estimate,
+calamari,Fried Calamari,Starters,1300,3300,estimate,fried_calamari
+lobster,Grilled Lobster,Mains,7500,19000,estimate,
+salmon_main,Pan-Seared Salmon,Mains,4200,8900,estimate,grilled_salmon
+tenderloin,Beef Tenderloin,Mains,4800,9800,estimate,filet_mignon
+tasting,Six Course Tasting Menu,Sharing,9500,24000,estimate,
+buffet_lunch,Lunch Buffet,Sharing,4500,9500,estimate,
+buffet_dinner,Dinner Buffet,Sharing,5500,13000,estimate,
+hopper_flight,Hopper Tasting Flight,Mains,1300,3400,estimate,
+jackfruit_taco,Jackfruit Roti Tacos,Starters,1100,2700,estimate,
+kochchi_prawn,Kochchi Prawns,Starters,1700,4200,estimate,
+coconut_mousse,Kithul Coconut Mousse,Desserts,900,2300,estimate,
+beer,Local Lager,Drinks,900,2400,estimate,
+arrack_sour,Arrack Sour,Drinks,1400,3600,estimate,
+mojito,Classic Mojito,Drinks,1500,3900,estimate,
+wine,Glass of House Wine,Drinks,1700,4300,estimate,
+sake,Hot Sake,Drinks,2200,5200,estimate,
+soju,Soju Bottle,Drinks,3200,6500,estimate,
+mocktail,Passion Fruit Cooler,Drinks,600,2000,estimate,
+bites,Devilled Peanuts and Cashews,Starters,600,1900,estimate,
+sausage_dev,Devilled Sausages,Starters,900,2400,estimate,

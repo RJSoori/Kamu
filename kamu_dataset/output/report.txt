@@ -1,0 +1,10 @@
+Validation passed. seed=42
+restaurants=500 menu_items=5474 reviews=2740 search_tests=50
+types=40 areas_used=33
+embedding queue at 10 chunks a minute: 8214 chunks = 13.7 hours
+
+By area group: {'NORTH': 26, 'HILL': 51, 'COL': 200, 'SUB': 129, 'COAST': 68, 'TOWN': 26}
+Price levels: {1: 115, 2: 241, 3: 121, 4: 23}
+Ratings: {1: 6, 2: 113, 3: 607, 4: 1117, 5: 897}
+Facilities: {'air_conditioning': 294, 'takeaway': 253, 'late_night': 164, 'wifi': 147, 'delivery': 140, 'parking': 140, 'outdoor_seating': 123, 'serves_alcohol': 103, 'private_room': 84, 'open_kitchen': 54, 'power_outlets': 40, 'garden': 38, 'counter_seating': 36, 'live_music': 36, 'sea_view': 26, 'reading_corner': 25, 'kids_play_area': 20, 'board_games': 18, 'mountain_view': 16, 'pet_friendly': 15, 'art_display': 14, 'sports_screens': 12, 'pool_table': 11, 'workshops': 10, 'rooftop': 9, 'tabletop_grill': 8, 'gaming_pcs': 8, 'buffet': 8, 'wheelchair_access': 8, 'darts': 7, 'karaoke': 6, 'consoles': 6, 'resident_cats': 5, 'hammocks': 4, 'lake_view': 1}
+Search tests with no match: []
