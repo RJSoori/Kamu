@@ -142,6 +142,8 @@ def main() -> None:
         "--checkpoint", default=str(Path(__file__).with_name(".vibe_only_done.txt"))
     )
     args = parser.parse_args()
+    # Keys pasted from the dashboard sometimes pick up a line break.
+    args.service_key = "".join(args.service_key.split())
 
     if "127.0.0.1" not in args.url and "localhost" not in args.url:
         # The guide's rule: no live-project changes without a checkpoint.
