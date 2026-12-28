@@ -1,5 +1,7 @@
-// Embeds one restaurant's vibe_description and writes it to
-// restaurants.vibe_embedding. Called three ways:
+// Embeds one restaurant's vibe_description plus a sentence listing its
+// facilities (restaurant_embedding_text() in
+// migrations/20261229120000_facilities_and_demo.sql, the one place that text
+// is built) and writes it to restaurants.vibe_embedding. Called three ways:
 //   - from the owner portal (../kamu_restaurants) right after an owner saves
 //     a changed vibe_description, forwarding the owner's own session JWT
 //   - from the admin panel (forwards the admin's own session JWT) once
@@ -32,12 +34,16 @@ Deno.serve(async (req: Request) => {
   }
 
   let restaurantId: string;
+  let vibeOnly: boolean;
   try {
     const body = await req.json();
     if (typeof body.restaurant_id !== "string" || !body.restaurant_id) {
       throw new Error();
     }
     restaurantId = body.restaurant_id;
+    // Search-quality measurement only (kamu/evals/search): embed the vibe
+    // text without the facilities sentence. Honoured for the service role.
+    vibeOnly = body.vibe_only === true;
   } catch {
     return json({ error: "Body must be { restaurant_id: string }" }, 400);
   }
@@ -76,7 +82,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: restaurant, error: fetchError } = await admin
     .from("restaurants")
-    .select("id, vibe_description")
+    .select("id, vibe_description, restaurant_embedding_text")
     .eq("id", restaurantId)
     .maybeSingle();
 
@@ -86,11 +92,14 @@ Deno.serve(async (req: Request) => {
   if (!restaurant) {
     return json({ error: "Restaurant not found" }, 404);
   }
-  if (!restaurant.vibe_description?.trim()) {
-    return json({ error: "Restaurant has no vibe_description to embed" }, 422);
+  const text: string | null = vibeOnly && isServiceRole
+    ? restaurant.vibe_description?.trim() || null
+    : restaurant.restaurant_embedding_text;
+  if (!text) {
+    return json({ error: "Restaurant has no vibe description or facilities to embed" }, 422);
   }
 
-  const embedding = await embedText(restaurant.vibe_description);
+  const embedding = await embedText(text);
 
   const { error: updateError } = await admin
     .from("restaurants")
