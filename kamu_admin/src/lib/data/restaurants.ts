@@ -51,6 +51,18 @@ export async function getRestaurants(): Promise<Restaurant[]> {
   return (data ?? []) as Restaurant[];
 }
 
+/** Distinct areas in use, for the form's suggestions (keeps filters consistent). */
+export async function getKnownAreas(): Promise<string[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("restaurants").select("area");
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return [...new Set((data ?? []).map((row) => row.area as string))].sort();
+}
+
 export async function getRestaurantById(
   id: string,
 ): Promise<Restaurant | null> {

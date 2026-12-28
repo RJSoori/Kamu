@@ -57,6 +57,33 @@ export async function createMenuItem(
   return data as MenuItem;
 }
 
+export async function getMenuItem(id: string): Promise<MenuItem | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("menu_items")
+    .select(MENU_ITEM_COLUMNS)
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data as MenuItem | null;
+}
+
+export async function updateMenuItem(
+  id: string,
+  input: Omit<MenuItemInput, "restaurant_id">,
+): Promise<void> {
+  const supabase = await createClient();
+  const { error } = await supabase.from("menu_items").update(input).eq("id", id);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+}
+
 export async function deleteMenuItem(id: string): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.from("menu_items").delete().eq("id", id);

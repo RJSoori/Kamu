@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getRestaurantById } from "@/lib/data/restaurants";
 import { getMenuItemsByRestaurant } from "@/lib/data/menu-items";
 import { HiddenBadge, HideControl } from "@/components/HideControl";
-import { PHOTO_URL_PREFIX } from "@/lib/photos";
+import { MenuItemForm } from "@/components/MenuItemForm";
 import {
   createMenuItemAction,
   deleteMenuItemAction,
@@ -16,13 +16,18 @@ export default async function MenuItemsPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const restaurant = await getRestaurantById(id);
+  const [restaurant, menuItems] = await Promise.all([
+    getRestaurantById(id),
+    getMenuItemsByRestaurant(id),
+  ]);
 
   if (!restaurant) {
     notFound();
   }
 
-  const menuItems = await getMenuItemsByRestaurant(id);
+  const categories = [
+    ...new Set(menuItems.map((item) => item.category).filter((c): c is string => Boolean(c))),
+  ];
 
   return (
     <div className="space-y-8">
@@ -34,7 +39,7 @@ export default async function MenuItemsPage({
           ← Back to {restaurant.name}
         </Link>
         <h1 className="mt-2 text-2xl font-semibold text-slate-900">
-          {restaurant.name} — menu
+          {restaurant.name}: menu ({menuItems.length})
         </h1>
       </div>
 
@@ -42,33 +47,58 @@ export default async function MenuItemsPage({
         {menuItems.map((item) => (
           <li
             key={item.id}
-            className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4"
+            className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4"
           >
-            <div>
-              <p className="flex items-center gap-2 font-medium text-slate-900">
-                {item.item_name}
-                {item.hidden_by_admin ? <HiddenBadge /> : null}
-              </p>
-              <p className="text-sm text-slate-500">
-                {item.category ?? "Uncategorized"}
-                {item.price !== null ? ` · LKR ${item.price}` : ""}
-              </p>
-            </div>
-            <div className="flex gap-4 text-sm">
-              <HideControl
-                hidden={item.hidden_by_admin}
-                hideAction={setMenuItemHiddenAction.bind(null, item.id, id, true)}
-                unhideAction={setMenuItemHiddenAction.bind(null, item.id, id, false)}
-              />
-              <form action={deleteMenuItemAction.bind(null, item.id, id)}>
-                <button
-                  type="submit"
-                  className="font-medium text-rose-600 hover:text-rose-700"
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="flex items-center gap-2 font-medium text-slate-900">
+                  {item.item_name}
+                  {item.hidden_by_admin ? <HiddenBadge /> : null}
+                </p>
+                <p className="text-sm text-slate-500">
+                  {item.category ?? "Uncategorized"}
+                  {item.price !== null ? ` · LKR ${item.price.toLocaleString("en-LK")}` : ""}
+                </p>
+              </div>
+              <div className="flex gap-4 text-sm">
+                <Link
+                  href={`/restaurants/${id}/menu-items/${item.id}`}
+                  className="font-medium text-slate-700 hover:text-slate-900"
                 >
-                  Delete
-                </button>
-              </form>
+                  Edit
+                </Link>
+                <HideControl
+                  hidden={item.hidden_by_admin}
+                  hideAction={setMenuItemHiddenAction.bind(null, item.id, id, true)}
+                  unhideAction={setMenuItemHiddenAction.bind(null, item.id, id, false)}
+                />
+                {/* Two clicks on purpose, like deleting a restaurant. */}
+                <details className="relative">
+                  <summary className="cursor-pointer font-medium text-rose-600 hover:text-rose-700">
+                    Delete
+                  </summary>
+                  <form
+                    action={deleteMenuItemAction.bind(null, item.id, id)}
+                    className="absolute right-0 z-10 mt-2 w-64 space-y-2 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-lg"
+                  >
+                    <p className="text-sm text-slate-700">
+                      Delete {item.item_name} for good? To take it offline instead, use Hide.
+                    </p>
+                    <button
+                      type="submit"
+                      className="rounded-full bg-rose-600 px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-rose-700"
+                    >
+                      Delete forever
+                    </button>
+                  </form>
+                </details>
+              </div>
             </div>
+            {item.hidden_by_admin && item.moderation_note ? (
+              <p className="rounded-xl bg-rose-50 p-2 text-sm text-rose-900">
+                Note shown to the owner: {item.moderation_note}
+              </p>
+            ) : null}
           </li>
         ))}
         {menuItems.length === 0 ? (
@@ -76,61 +106,12 @@ export default async function MenuItemsPage({
         ) : null}
       </ul>
 
-      <form
+      <MenuItemForm
         action={createMenuItemAction.bind(null, id)}
-        className="space-y-4 rounded-3xl border border-slate-200 bg-white p-6"
-      >
-        <h2 className="text-lg font-semibold text-slate-900">Add menu item</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="text-sm font-medium text-slate-700">
-            Name
-            <input
-              name="item_name"
-              required
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-normal text-slate-900"
-            />
-          </label>
-          <label className="text-sm font-medium text-slate-700">
-            Category
-            <input
-              name="category"
-              placeholder="Mains, Beverages, Desserts"
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-normal text-slate-900"
-            />
-          </label>
-          <label className="text-sm font-medium text-slate-700">
-            Price (LKR)
-            <input
-              name="price"
-              type="number"
-              step="0.01"
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-normal text-slate-900"
-            />
-          </label>
-          <label className="text-sm font-medium text-slate-700">
-            Photo URL
-            <input
-              name="photo_url"
-              placeholder={`${PHOTO_URL_PREFIX}…`}
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-normal text-slate-900"
-            />
-          </label>
-        </div>
-        <label className="block text-sm font-medium text-slate-700">
-          Description
-          <textarea
-            name="description"
-            rows={3}
-            className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-normal text-slate-900"
-          />
-        </label>
-        <button
-          type="submit"
-          className="rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
-        >
-          Add item
-        </button>
-      </form>
+        categories={categories}
+        title="Add menu item"
+        submitLabel="Add item"
+      />
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/guard";
-import { checkPhotoUrl } from "@/lib/photos";
+import { PHOTO_URL_PREFIX } from "@/lib/photos";
 import {
   createRestaurant,
   deleteRestaurant,
@@ -11,78 +11,78 @@ import {
   setRestaurantHidden,
   setRestaurantPublished,
   updateRestaurant,
-  type RestaurantInput,
 } from "@/lib/data/restaurants";
+import { parseRestaurantForm } from "@/lib/validation/restaurant";
 
-function parseRestaurantForm(formData: FormData): RestaurantInput {
-  const cuisineRaw = String(formData.get("cuisine_type") ?? "").trim();
-  const openingHoursRaw = String(formData.get("opening_hours") ?? "").trim();
-  const latitudeRaw = String(formData.get("latitude") ?? "").trim();
-  const longitudeRaw = String(formData.get("longitude") ?? "").trim();
-
-  let opening_hours: Record<string, unknown> | null = null;
-  if (openingHoursRaw) {
-    try {
-      opening_hours = JSON.parse(openingHoursRaw);
-    } catch {
-      throw new Error("Opening hours must be valid JSON, e.g. {\"mon\": \"8:00-20:00\"}.");
-    }
-  }
-
-  return {
-    name: String(formData.get("name") ?? "").trim(),
-    area: String(formData.get("area") ?? "").trim(),
-    address: String(formData.get("address") ?? "").trim() || null,
-    latitude: latitudeRaw ? Number(latitudeRaw) : null,
-    longitude: longitudeRaw ? Number(longitudeRaw) : null,
-    cuisine_type: cuisineRaw
-      ? cuisineRaw
-          .split(",")
-          .map((c) => c.trim())
-          .filter(Boolean)
-      : null,
-    price_range: String(formData.get("price_range") ?? "").trim() || null,
-    vibe_description:
-      String(formData.get("vibe_description") ?? "").trim() || null,
-    opening_hours,
-    cover_photo_url: checkPhotoUrl(
-      String(formData.get("cover_photo_url") ?? "").trim() || null,
-    ),
-    is_published: formData.get("is_published") === "on",
-  };
+/** What the restaurant and menu-item forms show after a save. */
+export interface FormState {
+  error: string | null;
+  notice: string | null;
+  /** Set on each successful save, so "add another" forms can reset. */
+  savedAt: number | null;
 }
 
-export async function createRestaurantAction(formData: FormData) {
-  await requireAdmin();
-  const input = parseRestaurantForm(formData);
+const EMBED_LAGGING =
+  "Saved, but mood search hasn't picked up the vibe description yet. Save again to retry.";
 
-  if (!input.name || !input.area) {
-    throw new Error("Name and area are required.");
-  }
-
-  const restaurant = await createRestaurant(input);
-  if (input.vibe_description) {
-    await refreshMoodSearchEmbedding(restaurant.id);
-  }
-  revalidatePath("/restaurants");
-  redirect(`/restaurants/${restaurant.id}/edit`);
+function failure(error: string): FormState {
+  return { error, notice: null, savedAt: null };
 }
 
-export async function updateRestaurantAction(id: string, formData: FormData) {
+export async function createRestaurantAction(
+  _state: FormState,
+  formData: FormData,
+): Promise<FormState> {
   await requireAdmin();
-  const input = parseRestaurantForm(formData);
-
-  if (!input.name || !input.area) {
-    throw new Error("Name and area are required.");
+  const parsed = parseRestaurantForm(formData, PHOTO_URL_PREFIX);
+  if (!parsed.ok) {
+    return failure(parsed.error);
   }
 
-  await updateRestaurant(id, input);
-  // Always re-embed: cheap at this scale, and also repairs a missed earlier attempt.
-  if (input.vibe_description) {
+  let id: string;
+  try {
+    id = (await createRestaurant(parsed.data)).id;
+  } catch (error) {
+    return failure(error instanceof Error ? error.message : "Couldn't save the restaurant.");
+  }
+
+  if (parsed.data.vibe_description) {
     await refreshMoodSearchEmbedding(id);
   }
   revalidatePath("/restaurants");
+  // Outside try: redirect() works by throwing.
+  redirect(`/restaurants/${id}/edit?created=1`);
+}
+
+export async function updateRestaurantAction(
+  id: string,
+  _state: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  await requireAdmin();
+  const parsed = parseRestaurantForm(formData, PHOTO_URL_PREFIX);
+  if (!parsed.ok) {
+    return failure(parsed.error);
+  }
+
+  try {
+    await updateRestaurant(id, parsed.data);
+  } catch (error) {
+    return failure(error instanceof Error ? error.message : "Couldn't save the restaurant.");
+  }
+
+  // Always re-embed: cheap at this scale, and also repairs a missed earlier attempt.
+  const embedded = parsed.data.vibe_description
+    ? await refreshMoodSearchEmbedding(id)
+    : true;
+
+  revalidatePath("/restaurants");
   revalidatePath(`/restaurants/${id}/edit`);
+  return {
+    error: null,
+    notice: embedded ? "Saved." : EMBED_LAGGING,
+    savedAt: Date.now(),
+  };
 }
 
 export async function deleteRestaurantAction(id: string) {
