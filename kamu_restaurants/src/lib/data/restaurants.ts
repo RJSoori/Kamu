@@ -17,12 +17,20 @@ export interface OwnerRestaurant {
   cuisine_type: string[] | null;
   price_range: string | null;
   vibe_description: string | null;
+  noise_level: string | null;
+  facilities: string[];
   opening_hours: Record<string, unknown> | null;
   cover_photo_url: string | null;
   is_published: boolean;
   hidden_by_admin: boolean;
   moderation_note: string | null;
   created_at: string;
+}
+
+/** A row of facility_types: what the facilities checklist shows. */
+export interface FacilityType {
+  key: string;
+  label: string;
 }
 
 /** Everything an owner may write. owner_id is set by the data layer itself. */
@@ -39,7 +47,7 @@ export function isUuid(value: string): boolean {
 }
 
 export const OWNER_RESTAURANT_COLUMNS =
-  "id, owner_id, name, area, address, latitude, longitude, cuisine_type, price_range, vibe_description, opening_hours, cover_photo_url, is_published, hidden_by_admin, moderation_note, created_at";
+  "id, owner_id, name, area, address, latitude, longitude, cuisine_type, price_range, vibe_description, noise_level, facilities, opening_hours, cover_photo_url, is_published, hidden_by_admin, moderation_note, created_at";
 
 /*
  * Every query is scoped with .eq("owner_id", ownerId) on top of RLS. RLS
@@ -144,6 +152,20 @@ export async function getKnownAreas(): Promise<string[]> {
   return [...new Set((data ?? []).map((row) => row.area as string))]
     .filter(Boolean)
     .sort();
+}
+
+export async function getFacilityTypes(): Promise<FacilityType[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("facility_types")
+    .select("key, label")
+    .order("sort");
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return (data ?? []) as FacilityType[];
 }
 
 /**

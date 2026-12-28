@@ -92,6 +92,22 @@ describe("getRestaurants", () => {
     expect(mockEq).not.toHaveBeenCalled();
   });
 
+  it("filters by facilities (must have all) when provided", async () => {
+    mockOrder.mockResolvedValueOnce({ data: [], error: null });
+
+    await getRestaurants({ facilities: ["wifi", "pool_table"] });
+
+    expect(mockContains).toHaveBeenCalledWith("facilities", ["wifi", "pool_table"]);
+  });
+
+  it("ignores an empty facilities list", async () => {
+    mockOrder.mockResolvedValueOnce({ data: [], error: null });
+
+    await getRestaurants({ facilities: [] });
+
+    expect(mockContains).not.toHaveBeenCalled();
+  });
+
   it("applies both filters together", async () => {
     mockOrder.mockResolvedValueOnce({ data: [], error: null });
 

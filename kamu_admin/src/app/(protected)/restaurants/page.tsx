@@ -70,6 +70,11 @@ export default async function AdminRestaurantsPage() {
                     {restaurant.is_published ? "Published" : "Draft"}
                   </span>
                   {restaurant.hidden_by_admin ? <HiddenBadge /> : null}
+                  {restaurant.is_demo ? (
+                    <span className="rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-800">
+                      Demo
+                    </span>
+                  ) : null}
                 </td>
                 <td className="px-4 py-3">
                   <div className="flex justify-end gap-4 text-sm">

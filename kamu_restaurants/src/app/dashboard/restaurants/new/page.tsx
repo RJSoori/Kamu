@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { RestaurantForm } from "@/components/owner/RestaurantForm";
 import { requireOwner } from "@/lib/auth/guard";
-import { getKnownAreas } from "@/lib/data/restaurants";
+import { getFacilityTypes, getKnownAreas } from "@/lib/data/restaurants";
 import { canOwnerEdit } from "@/lib/owner-status";
 import { hoursFromStored } from "@/lib/validation/restaurant";
 import { createRestaurantAction } from "../actions";
@@ -16,7 +16,10 @@ export default async function NewRestaurantPage() {
     redirect("/dashboard");
   }
 
-  const knownAreas = await getKnownAreas();
+  const [knownAreas, facilityTypes] = await Promise.all([
+    getKnownAreas(),
+    getFacilityTypes(),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -36,6 +39,7 @@ export default async function NewRestaurantPage() {
         ownerId={owner.id}
         ownerStatus={owner.status}
         knownAreas={knownAreas}
+        facilityTypes={facilityTypes}
         submitLabel="Create listing"
       />
     </div>

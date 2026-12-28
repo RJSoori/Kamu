@@ -14,23 +14,30 @@ export interface Restaurant {
   opening_hours: Record<string, unknown> | null;
   cover_photo_url: string | null;
   is_published: boolean;
+  /** facility_types keys, e.g. ["wifi", "pool_table"]. */
+  facilities: string[];
+  noise_level: string | null;
+  /** Fictional demo listing (kamu_dataset/). */
+  is_demo: boolean;
   created_at: string;
 }
 
 // Exported so other data modules that join against restaurants (e.g.
 // lib/data/bucket-list.ts) request the exact same shape instead of drifting.
 export const RESTAURANT_COLUMNS =
-  "id, name, area, address, latitude, longitude, cuisine_type, price_range, vibe_description, opening_hours, cover_photo_url, is_published, created_at";
+  "id, name, area, address, latitude, longitude, cuisine_type, price_range, vibe_description, opening_hours, cover_photo_url, is_published, facilities, noise_level, is_demo, created_at";
 
 export interface RestaurantFilters {
   area?: string;
   cuisine?: string;
+  /** Facility keys; a restaurant must have every one. */
+  facilities?: string[];
 }
 
 /**
  * Lists restaurants visible to the current caller, optionally narrowed by
  * area (exact match) and/or cuisine (matches if present anywhere in the
- * cuisine_type array). Deliberately does NOT filter by is_published in
+ * cuisine_type array), and/or facilities (must have all). Deliberately does NOT filter by is_published in
  * application code -- RLS already does that at the database layer
  * (anon/customer sessions only ever see published rows; an authenticated
  * admin session sees drafts too via the is_admin() policy).
@@ -46,6 +53,9 @@ export async function getRestaurants(
   }
   if (filters.cuisine) {
     query = query.contains("cuisine_type", [filters.cuisine]);
+  }
+  if (filters.facilities && filters.facilities.length > 0) {
+    query = query.contains("facilities", filters.facilities);
   }
 
   const { data, error } = await query.order("created_at", {

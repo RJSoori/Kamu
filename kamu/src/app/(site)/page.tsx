@@ -5,6 +5,8 @@ import {
   type Restaurant,
 } from "@/lib/data/restaurants";
 import { RestaurantFilters } from "@/components/site/RestaurantFilters";
+import { DemoDataNote } from "@/components/site/DemoDataNote";
+import { getFacilityTypes, type FacilityType } from "@/lib/data/facilities";
 import { RestaurantCard } from "@/components/site/RestaurantCard";
 import { AskKamuForm } from "@/components/site/AskKamuForm";
 
@@ -21,17 +23,30 @@ const MOOD_IDEAS = [
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ area?: string; cuisine?: string }>;
+  searchParams: Promise<{
+    area?: string;
+    cuisine?: string;
+    facility?: string | string[];
+  }>;
 }) {
-  const { area, cuisine } = await searchParams;
+  const { area, cuisine, facility } = await searchParams;
+  const requestedFacilities = [facility ?? []].flat();
 
   let restaurants: Restaurant[] = [];
   let filterOptions = { areas: [] as string[], cuisines: [] as string[] };
+  let facilityFilters: FacilityType[] = [];
+  let selectedFacilities: string[] = [];
   let errorMessage: string | null = null;
 
   try {
+    const facilityTypes = await getFacilityTypes();
+    facilityFilters = facilityTypes.filter((f) => f.is_filter);
+    // Only known filter keys from the URL reach the query.
+    selectedFacilities = requestedFacilities.filter((key) =>
+      facilityFilters.some((f) => f.key === key),
+    );
     [restaurants, filterOptions] = await Promise.all([
-      getRestaurants({ area, cuisine }),
+      getRestaurants({ area, cuisine, facilities: selectedFacilities }),
       getRestaurantFilterOptions(),
     ]);
   } catch (error) {
@@ -75,7 +90,7 @@ export default async function Home({
           <div>
             <h2 className="text-3xl font-semibold">Explore places</h2>
             <p className="mt-1 text-sm text-slate-600">
-              Or browse by area and cuisine.
+              Or browse by area, cuisine and what a place has.
             </p>
           </div>
         </div>
@@ -83,9 +98,13 @@ export default async function Home({
         <RestaurantFilters
           areas={filterOptions.areas}
           cuisines={filterOptions.cuisines}
+          facilities={facilityFilters}
           selectedArea={area}
           selectedCuisine={cuisine}
+          selectedFacilities={selectedFacilities}
         />
+
+        {restaurants.some((r) => r.is_demo) ? <DemoDataNote /> : null}
 
         {errorMessage ? (
           <div className="rounded-3xl border border-rose-200 bg-rose-50 p-6 text-rose-900">
@@ -96,8 +115,8 @@ export default async function Home({
           </div>
         ) : restaurants.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-slate-300 bg-white/60 p-10 text-center text-slate-600">
-            {area || cuisine
-              ? "No places match these filters yet. Try another area or cuisine."
+            {area || cuisine || selectedFacilities.length > 0
+              ? "No places match these filters yet. Try fewer filters."
               : "No restaurants yet. Check back soon."}
           </div>
         ) : (

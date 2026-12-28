@@ -2,8 +2,14 @@
 
 import { useActionState, useState } from "react";
 import type { DashboardFormState } from "@/app/dashboard/restaurants/actions";
+import type { FacilityType } from "@/lib/data/restaurants";
 import type { OwnerStatus } from "@/lib/owner-status";
-import { PRICE_RANGES, VIBE_MIN_LENGTH, type WeekHours } from "@/lib/validation/restaurant";
+import {
+  NOISE_LEVELS,
+  PRICE_RANGES,
+  VIBE_MIN_LENGTH,
+  type WeekHours,
+} from "@/lib/validation/restaurant";
 import { ListingHelper } from "./ListingHelper";
 import { OpeningHoursEditor } from "./OpeningHoursEditor";
 import { PhotoUploadField } from "./PhotoUploadField";
@@ -23,6 +29,8 @@ export interface RestaurantFormValues {
   cuisine_type: string[] | null;
   price_range: string | null;
   vibe_description: string | null;
+  noise_level: string | null;
+  facilities: string[];
   cover_photo_url: string | null;
   is_published: boolean;
 }
@@ -50,6 +58,7 @@ export function RestaurantForm({
   ownerId,
   ownerStatus,
   knownAreas,
+  facilityTypes,
   submitLabel,
   readOnly = false,
 }: {
@@ -61,6 +70,7 @@ export function RestaurantForm({
   ownerId: string;
   ownerStatus: OwnerStatus;
   knownAreas: string[];
+  facilityTypes: FacilityType[];
   submitLabel: string;
   readOnly?: boolean;
 }) {
@@ -199,6 +209,51 @@ export function RestaurantForm({
             At least {VIBE_MIN_LENGTH} characters.
           </span>
         </label>
+
+        <section className="space-y-4">
+          <fieldset>
+            <legend className="text-sm font-medium text-slate-700">
+              Facilities
+            </legend>
+            <p className="mt-1 text-xs text-slate-500">
+              Tick what you really have. Customers can filter by these, and
+              mood search reads them along with your vibe description.
+            </p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {facilityTypes.map((facility) => (
+                <label
+                  key={facility.key}
+                  className="flex items-center gap-2 text-sm text-slate-700"
+                >
+                  <input
+                    type="checkbox"
+                    name="facility"
+                    value={facility.key}
+                    defaultChecked={restaurant?.facilities.includes(facility.key)}
+                    className="h-4 w-4 rounded border-slate-300"
+                  />
+                  {facility.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <label className="block max-w-xs text-sm font-medium text-slate-700">
+            Noise level
+            <select
+              name="noise_level"
+              defaultValue={restaurant?.noise_level ?? ""}
+              className={inputClass}
+            >
+              <option value="">Not specified</option>
+              {NOISE_LEVELS.map((level) => (
+                <option key={level} value={level}>
+                  {level[0].toUpperCase() + level.slice(1)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </section>
 
         {readOnly ? null : <ListingHelper restaurantId={restaurantId} />}
 

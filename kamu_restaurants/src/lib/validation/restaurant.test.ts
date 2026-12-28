@@ -45,11 +45,33 @@ describe("parseRestaurantForm", () => {
         longitude: null,
         cuisine_type: ["Cafe", "Sri Lankan"],
         vibe_description: "Quiet garden cafe with soft lighting, good for reading alone. Try the pol roti with lunu miris.",
+        noise_level: null,
+        facilities: [],
         is_published: true,
         opening_hours: null,
         cover_photo_url: null,
       },
     });
+  });
+
+  it("reads ticked facilities (deduplicated) and the noise level", () => {
+    const formData = form({ ...validRestaurant, noise_level: "quiet" });
+    formData.append("facility", "wifi");
+    formData.append("facility", "pool_table");
+    formData.append("facility", "wifi");
+
+    const result = parseRestaurantForm(formData, PREFIX);
+    expect(result.ok && result.data.facilities).toEqual(["wifi", "pool_table"]);
+    expect(result.ok && result.data.noise_level).toBe("quiet");
+  });
+
+  it("rejects a malformed facility key or noise level", () => {
+    const badFacility = form(validRestaurant);
+    badFacility.append("facility", "Pool Table!");
+    expect(parseRestaurantForm(badFacility, PREFIX).ok).toBe(false);
+
+    const badNoise = form({ ...validRestaurant, noise_level: "deafening" });
+    expect(parseRestaurantForm(badNoise, PREFIX).ok).toBe(false);
   });
 
   it("treats a missing publish checkbox as unpublished", () => {

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ListingStateBadge } from "@/components/owner/ListingStateBadge";
 import { RestaurantForm } from "@/components/owner/RestaurantForm";
 import { requireOwner } from "@/lib/auth/guard";
-import { getKnownAreas, getMyRestaurant } from "@/lib/data/restaurants";
+import { getFacilityTypes, getKnownAreas, getMyRestaurant } from "@/lib/data/restaurants";
 import { canOwnerEdit, listingState } from "@/lib/owner-status";
 import { hoursFromStored } from "@/lib/validation/restaurant";
 import { updateRestaurantAction } from "../actions";
@@ -26,7 +26,10 @@ export default async function EditRestaurantPage({
     notFound();
   }
 
-  const knownAreas = await getKnownAreas();
+  const [knownAreas, facilityTypes] = await Promise.all([
+    getKnownAreas(),
+    getFacilityTypes(),
+  ]);
   const canEdit = canOwnerEdit(owner.status);
 
   return (
@@ -81,6 +84,7 @@ export default async function EditRestaurantPage({
         ownerId={owner.id}
         ownerStatus={owner.status}
         knownAreas={knownAreas}
+        facilityTypes={facilityTypes}
         submitLabel="Save changes"
         readOnly={!canEdit}
       />
