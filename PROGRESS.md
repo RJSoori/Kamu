@@ -13,15 +13,36 @@ Docker Desktop must be running. Start the stack from `kamu/`: `supabase.exe star
 
 ## Job 1: demo dataset + facilities
 
+**Status: done on local Supabase. Waiting at Checkpoint 1 (live project).**
+
 | Step | Status |
 |---|---|
 | 1. Check schema, RLS, triggers, seeds, search, hours | Done |
-| 2. Migration + pgTAP tests | Committed (d05bff3), not yet run on local Supabase |
-| 3. Load / remove scripts | Committed (4c7f702), not yet run |
-| 4. Embeddings | Functions committed (eb879d6); backfill script `kamu_dataset/backfill_embeddings.py` written, not run |
-| 5. Screens | Done (d9dfaf4): customer filters + facility chips + demo note, owner checklist + noise level, admin "Demo" label. Typecheck, lint, tests pass in all three apps |
-| 6. Search test | Script `kamu/evals/search/search_eval.py` written, not run |
-| 7. All checks, Checkpoint 1 | Not started |
+| 2. Migration + pgTAP tests | Done. All 91 pgTAP tests pass (5 files) |
+| 3. Load / remove scripts | Done. 500 / 5,474 / 2,740 loaded; second run adds 0; remove script returns to the seed state |
+| 4. Embeddings | Done. 506 restaurants + 8,230 chunks embedded in about 15 min; nothing waiting |
+| 5. Screens | Done, and checked against local data (filters, facility chips, demo note, placeholder) |
+| 6. Search test | Done. See `kamu/evals/search/README.md` |
+| 7. All checks | Done. Lint, typecheck, tests and build pass in all three apps; pgTAP passes |
+
+Search test (50 searches): hit@5 / precision@5 / MRR
+- vibe only: 1.00 / 0.804 / 0.902
+- vibe + facilities: 0.98 / 0.804 / 0.910 (first run 0.800 / 0.920; noise is about ±0.01)
+- with filters: 0.98 / 0.852 / 0.946
+- Only failure: #16 "romantic dinner for our anniversary".
+- **You still need to check 15 answers by hand** (per-variant CSVs in `kamu/evals/search/results/`).
+
+Database size: local 14 MB before, 37 MB after loading and embedding (+23 MB).
+Live (read-only check): 377 MB, of which **363 MB is `cron.job_run_details`**. Fixed by the migration `20261229120200_purge_cron_history.sql` and a one-off clean-up at the checkpoint.
+
+### Checkpoint 1: what is waiting for a yes
+
+1. `supabase db push`: three migrations: facilities + is_demo; search_chunks read-only; daily cron-history purge.
+2. One-off: `delete from cron.job_run_details where end_time < now() - interval '7 days'`, then `vacuum full cron.job_run_details`.
+3. `supabase functions deploy embed-restaurant embed-chunks mood-search ask-kamu`.
+4. `supabase db query --remote=<ref> -f supabase/demo_dataset.sql`.
+5. `python kamu_dataset/backfill_embeddings.py --url https://<ref>.supabase.co --service-key <service_role key> --chunks`. Needs the service-role key; asks you to type `live`.
+- Undo: `demo_dataset_remove.sql`; redeploy the functions from `dev`; `facilities_and_demo_undo.sql` (tested in a rolled-back transaction).
 
 ## Job 2: dish recogniser
 
@@ -44,7 +65,14 @@ Not started (Job 1 first).
 - **Search test filters:** the "with filters" run ticks only the filters a test's own rule names (a facility, area or price), listed in `FILTERS` in the script. Dish, cuisine and opening-hours rules get no filter.
 - **Owner portal:** unknown facility keys are rejected by the DB trigger; the form only offers the 35 known ones. Noise level is optional.
 
+- **Batch size:** measured on the local edge runtime: about 0.12 s CPU per chunk, and the worker is killed at about 2 s. So `embed-chunks` caps the batch at 20 and the backfill uses 15. Speed comes from calling back-to-back, not from bigger batches. Nothing to restore.
+- **search_chunks privileges:** an older pgTAP test expected anon to have no write privilege, but Supabase's default privileges grant it (RLS still blocked the rows). Added a revoke migration; the test answers are unchanged.
+- **Cron history:** added a daily purge that keeps 7 days.
+
 ## Problems
 
 - `npx supabase` fails on this machine (no Windows binary in the npx install). Worked around with a local install (above).
+- The embed functions sometimes return a 500 or 503 on the local runtime (2 calls in 500). Re-running the backfill picks them up.
+- Edge Functions weren't type-checked (no Deno on this machine). Three of them ran against real data; `ask-kamu` loads but needs a Gemini key to test its facility filter.
+- The customer home page lists every restaurant with no limit (about 564 on live after loading). It works, but the page gets long and slow. Not fixed, because the guide doesn't ask for it.
 - No `GEMINI_API_KEY` in `kamu/.env.local`: not needed for Job 1; needed for Job 2's Gemini backup and comparison.
