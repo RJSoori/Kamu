@@ -17,3 +17,4 @@ supabase/.temp/
 __pycache__/
 *.pyc
 .venv/
+kamu_dataset/.vibe_only_done.txt
