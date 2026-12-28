@@ -170,7 +170,7 @@ def chart(summary: pd.DataFrame) -> None:
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
     ax.tick_params(axis="y", colors="#666666", length=0)
-    ax.legend(frameon=False, loc="upper right", fontsize=8)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=3, fontsize=8)
     fig.tight_layout()
     fig.savefig(RESULTS / "search_quality.png")
     print(f"chart saved: {RESULTS / 'search_quality.png'}")

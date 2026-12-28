@@ -1,0 +1,4 @@
+variant,hit@5,precision@5,MRR,searches,hit@5 (22 filterable searches)
+vibe_only,1.0,0.804,0.902,50,1.0
+vibe_facilities,0.98,0.804,0.91,50,1.0
+filters,0.98,0.852,0.946,50,1.0

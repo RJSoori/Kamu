@@ -1,0 +1,51 @@
+id,query,rule,filters,hit@5,precision@5,MRR,top5
+1,somewhere quiet to read with coffee,"reading corner, quiet, serves coffee",{},1,0.4,0.5,✗ Third Pour Coffee | ✓ Draft One Coffee House | ✗ Grounded Coffee | ✓ Second Chapter Reading Room | ✗ Paper Filter Coffee Room
+2,cafe with fast wifi and plug points for my laptop,"wifi and power outlets, not loud",{},1,1.0,1.0,✓ Page and Plug Study Cafe | ✓ Draft One Cafe | ✓ The Study Mug Cafe | ✓ Quiet Hours Coffee House | ✓ Night Notes Cafe
+3,place to study for exams until late,work cafe open past 22:00,{},1,0.8,1.0,✓ Desk and Cup Coffee House | ✓ Deadline Cafe | ✓ Draft One Coffee House | ✗ Dehiwala Rooftop Brew | ✓ Night Notes Cafe
+4,I want to play pool with friends,pool table,{},1,0.6,1.0,✓ The Corner Pocket Sports Bar | ✗ House Rules Games Cafe | ✓ The Third Umpire Sports Bar | ✓ Silly Point Sports Bar | ✗ Meeple Street Games Cafe
+5,bar showing the cricket match,sports screens and alcohol,{},1,1.0,1.0,✓ Full Toss Sports Bar | ✓ The Third Umpire Bar and Grill | ✓ Full Toss Pub | ✓ Scrum and Barrel Pub | ✓ The Rusty Oar Pub
+6,play board games on a rainy evening,board games,{},1,1.0,1.0,✓ Lucky Dice Cafe | ✓ Meeple Street Games Cafe | ✓ Double Six Games Cafe | ✓ Roll Again Cafe | ✓ Lucky Dice Games Cafe
+7,cafe with cats,resident cats,{},1,1.0,1.0,✓ Tabby Corner Cat Cafe | ✓ Purr and Press Catfe | ✓ Whisker Lane Catfe | ✓ Paws and Pour Catfe | ✓ Nine Naps Catfe
+8,gaming PCs to play with my team,gaming PCs,{},1,1.0,1.0,✓ Lag Free Gaming Cafe | ✓ Final Boss Game Lounge | ✓ Save Point Esports Cafe | ✓ Player Two Esports Cafe | ✓ Lag Free Esports Cafe
+9,karaoke night,karaoke,{},1,1.0,1.0,✓ Baila Room Live | ✓ Full Toss Sports Bar | ✓ Second Verse Music Bar | ✓ The Third Umpire Sports Bar | ✓ The Velvet Amp Lounge
+10,live band and drinks,live music and alcohol,{},1,1.0,1.0,✓ Second Verse Live | ✓ Open Mic Music Bar | ✓ Encore Music Bar | ✓ Blue Note Lane Lounge | ✓ Second Verse Music Bar
+11,rooftop drinks at sunset,rooftop and alcohol,{},1,1.0,1.0,✓ Nightjar Sky Bar | ✓ Above Board Sky Bar | ✓ Lantern Deck Rooftop Bar | ✓ Above Board Rooftop Bar | ✓ High Tide Rooftop Bar
+12,dinner on the beach,beach grill with sea view,{},1,1.0,1.0,✓ Fishing Boat Beach Grill | ✓ Palm Shadow Beach Grill | ✓ Turtle Bay Lane Seafood and Bar | ✓ Fishing Boat Seafood and Bar | ✓ Moonrise Seafood and Bar
+13,breakfast after surfing,surf cafe,{},1,0.8,1.0,✓ Salt Hair Cafe | ✓ Lazy Reef Surf Cafe | ✓ Goofy Foot Surf Cafe | ✓ Left Break Surf Cafe | ✗ Seed and Stem Brunch Cafe
+14,smoothie bowl near the beach,smoothie bowl in a coastal area,{},1,0.2,0.3333333333333333,✗ Sunny Side Lane Kitchen | ✗ Oat and Olive Kitchen | ✓ Morning Person Kitchen | ✗ Oat and Olive Cafe | ✗ Morning Person Brunch Cafe
+15,coffee with a mountain view,mountain view and coffee or tea,{},1,0.6,1.0,✓ Cloud Gap View Cafe | ✗ Dehiwala Rooftop Brew | ✓ Tea Slope View Cafe | ✗ Little Portafilter Coffee | ✓ Tea Slope Hill Cafe
+16,romantic dinner for our anniversary,"French, fine dining",{},0,0.0,0.14285714285714285,✗ Lighthouse Trattoria | ✗ The Long Table All Day Dining | ✗ Palm Shadow Beach Grill | ✗ Fishing Boat Beach Grill | ✗ Shifa Family Restaurant
+17,quiet date night with sushi,Japanese restaurant with sushi,{},1,1.0,1.0,✓ Aoi Lane Sushi | ✓ Umi and Stone Japanese Restaurant | ✓ Midori Room Sushi | ✓ Hoshi No Niwa Japanese Restaurant | ✓ Umi and Stone Sushi and Grill
+18,restaurant with a play area for my kids,kids play area,{},1,1.0,1.0,✓ Mango Tree Yard Restaurant | ✓ Happy Table Restaurant | ✓ The Big Verandah Kitchen and Grill | ✓ Happy Table Family Restaurant | ✓ The Big Verandah Family Restaurant
+19,place for a big family lunch with a private room,private room and family type,{},1,0.8,1.0,✓ Palm Hall Buffet | ✗ Al Barakah Biryani | ✓ The Big Verandah Kitchen and Grill | ✓ Lake Road Kitchen and Grill | ✓ Shifa Kitchen
+20,cheap rice and curry for lunch,"rice and curry, price level 1",{},1,1.0,1.0,✓ Dayawathi Rice and Curry | ✓ Podi Buth Kade | ✓ Nimal Kema Kade | ✓ Senaka Bath Kade | ✓ Wasana Bath Kade
+21,late night kottu,kottu and open late,{},1,1.0,1.0,✓ Galle Road Kottu House | ✓ Blade and Roti Kottu Corner | ✓ Midnight Kottu House | ✓ Tak Tak Kottu Corner | ✓ Junction Kottu Corner
+22,cheese kottu in Nugegoda,"cheese kottu, Nugegoda",{},1,0.4,0.5,✗ New Sampath Restaurant | ✓ Hot Griddle Kottu House | ✗ Super Tharanga Restaurant | ✓ New Dilshan Hotel and Bakery | ✗ Midnight Kottu House
+23,hot fish buns in the morning,"fish buns, bakery",{},1,0.4,0.5,✗ Gamini Kema Kade | ✓ Warm Oven Bake House | ✗ Senaka Bath Kade | ✓ Daily Loaf Bakers | ✗ Podi Buth Kade
+24,thosai for breakfast,thosai,{},1,1.0,1.0,✓ Vani Saiva Unavagam | ✓ Shakthi Bhavan | ✓ Shakthi Vegetarian Restaurant | ✓ Sri Murugan Vilas | ✓ Saraswathi Illam Vegetarian Restaurant
+25,pure vegetarian restaurant,vegetarian type,{},1,0.6,1.0,✓ Lakshmi Saiva Unavagam | ✓ Saraswathi Illam Bhavan | ✓ Lakshmi Vilas | ✗ Ranjani Bath Kade | ✗ Gamini Kema Kade
+26,Jaffna crab curry,crab curry,{},1,1.0,1.0,✓ Heen Bovitiya Kitchen | ✓ Amma's Atlas Dining Room | ✓ Nallur Lane Kitchen | ✓ Kurundu Table | ✓ Nallur Lane Mess
+27,chicken biryani for a group,chicken biryani,{},1,1.0,1.0,✓ Al Noor Biryani | ✓ Shifa Kitchen | ✓ Noori Kitchen | ✓ Mirch and Methi Tandoor | ✓ Sahara Spice Family Restaurant
+28,faluda and ice cream,faluda and an ice cream dish,{},1,0.4,1.0,✓ Silver Scoop Cool Spot | ✓ Cool Corner Cream House | ✗ Shifa Family Restaurant | ✗ Royal Handi Kitchen | ✗ Rahmath Biryani
+29,butter croissant and good coffee,croissant and coffee,{},1,1.0,1.0,✓ Paper Filter Coffee Room | ✓ Little Portafilter Coffee Room | ✓ Le Fournil Bleu Boulangerie | ✓ Crema Lane Coffee Room | ✓ La Mie Lane Boulangerie
+30,French restaurant,French cuisine,{},1,1.0,1.0,✓ Chez Mireille | ✓ La Table Bleue Restaurant | ✓ Le Petit Canal | ✓ Bistro Marceau Restaurant | ✓ Maison Lune
+31,wood oven pizza place,Italian with pizza,{},1,1.0,1.0,✓ Piccola Strada Ristorante | ✓ Nonna Bianca Pizza and Pasta | ✓ Tavola Rossa Pizza and Pasta | ✓ Forno Lane Pizzeria | ✓ Nonna Bianca Trattoria
+32,hot bowl of ramen,ramen,{},1,1.0,1.0,✓ Whisker Lane Catfe | ✓ Broth Theory Ramen Bar | ✓ Big Ladle Ramen and Rice | ✓ Red Lantern Ramen | ✓ Slurp Street Ramen
+33,Korean BBQ where I grill the meat myself,tabletop grill,{},1,1.0,1.0,✓ Hanok Table Korean Kitchen | ✓ Seoul Ember Korean BBQ | ✓ Kimchi Post Korean Restaurant | ✓ Seoul Ember Korean Restaurant | ✓ Gochu House Korean BBQ
+34,spicy tom yum,tom yum,{},1,1.0,1.0,✓ Siam Lotus Thai Kitchen | ✓ Chilli Orchid Thai | ✓ Lemongrass Lane Thai Kitchen | ✓ Tuk Tuk Thai Thai Kitchen | ✓ Chilli Orchid Thai Kitchen
+35,butter chicken and naan,butter chicken and naan,{},1,0.8,1.0,✓ Amritsar Post Tandoor | ✓ Saffron Courtyard Indian Kitchen | ✓ Tandoor Lane Indian Restaurant | ✗ Sahara Spice Family Restaurant | ✓ Mirch and Methi Tandoor
+36,Chinese food for eight people,Chinese,{},1,1.0,1.0,✓ Red Lotus Chinese Restaurant | ✓ Eastern Pearl Chinese Restaurant | ✓ Jade Garden Lane Chinese Kitchen | ✓ Lucky Bamboo Chinese Restaurant | ✓ Ming River Chinese Restaurant
+37,juicy beef burger,beef burger,{},1,1.0,1.0,✓ Smash Lane Burger Bar | ✓ Grill Garage Burger Co | ✓ Sandy Swell Surf Cafe | ✓ Grill Garage Burgers | ✓ Smash Lane Burgers
+38,vegan lunch,vegan bowl or falafel,{},1,1.0,1.0,✓ The Green Verandah Garden Kitchen | ✓ Moss House Garden Cafe | ✓ Oat and Olive Cafe | ✓ Moss House Cafe | ✓ Old Well Cafe
+39,healthy brunch in Colombo city,"healthy brunch cafe, Colombo 01-08",{},1,0.6,1.0,✓ Seed and Stem Cafe | ✓ Seed and Stem Brunch Cafe | ✗ Broth Theory Ramen Bar | ✗ Hoshi No Niwa Japanese Restaurant | ✓ Sunny Side Lane Cafe
+40,cake shop for a birthday,dessert cafe,{},1,1.0,1.0,✓ Butter and Bloom Cakes and Coffee | ✓ Second Slice Cakery | ✓ Sweet Tuesday Dessert Cafe | ✓ Whisk and Honey Cakes and Coffee | ✓ Sweet Tuesday Cakes and Coffee
+41,high tea with my mother,high tea,{},1,0.6,1.0,✓ Tea Verandah Tea Room | ✗ New Upul Hotel | ✗ Podi Buth Kade | ✓ Spice Terrace Buffet | ✓ Tea Verandah Tea Lounge
+42,cafe with a garden where I can bring my dog,garden and pet friendly,{},1,0.8,1.0,✓ The Green Verandah Cafe | ✓ Frangipani Garden Cafe | ✓ Frangipani Garden Kitchen | ✓ Under the Mango Cafe | ✗ Morning Person Brunch Cafe
+43,buffet for an office party,buffet,{},1,0.8,1.0,✓ Seven Stations All Day Dining | ✓ The Long Table All Day Dining | ✗ Rajagiriya Rice & Curry House | ✓ Seven Stations Buffet | ✓ Palm Hall Buffet
+44,seafood with a sea view,sea view and seafood dishes,{},1,1.0,1.0,✓ Lagoon Catch Seafood | ✓ Sandbar Seafood and Bar | ✓ Moonrise Seafood and Bar | ✓ Blue Trevally Seafood | ✓ Palm Shadow Beach Restaurant
+45,art gallery cafe in Galle Fort,"gallery cafe, Galle Fort",{},1,0.4,0.3333333333333333,✗ La Mie Lane Bakery Cafe | ✗ Seven Loaves Bake House | ✓ The Print Room Cafe | ✗ The Print Room Courtyard | ✓ Archway Courtyard
+46,modern Sri Lankan food for foreign guests,modern Sri Lankan,{},1,1.0,1.0,✓ Amma's Atlas Table | ✓ Heen Bovitiya Kitchen | ✓ Lunu and Lime Table | ✓ Amma's Atlas Dining Room | ✓ Kurundu Table
+47,specialty pour over coffee,pour over,{},1,1.0,1.0,✓ Little Portafilter Roasters | ✓ Third Pour Coffee | ✓ Crema Lane Coffee Room | ✓ Grounded Coffee Room | ✓ Slow Drip Coffee Bar
+48,rasa kottu ekak kanna,any kottu (Singlish),{},1,0.6,1.0,✓ Araliya Junction Hotel and Bakery | ✗ Golden Carp Chinese Kitchen | ✗ Annapoorani Vegetarian Restaurant | ✓ Handiya Kottu | ✓ New Ruwan Family Hotel
+49,sadda nathi cafe ekak study karanna,quiet cafe with wifi (Singlish),{},1,0.4,1.0,✓ Draft One Cafe | ✗ The Cake Tin Cakery | ✗ Araliya Junction Hotel and Bakery | ✗ Lunu and Lime Table | ✓ Desk and Cup Study Cafe
+50,yaluwo ekka pool gahanna thanak,pool table (Singlish),{},1,0.2,0.2,✗ Hanok Table Korean Restaurant | ✗ Annapoorani Vegetarian Restaurant | ✗ Silver Scoop Cool Spot | ✗ Saraswathi Illam Bhavan | ✓ The Third Umpire Bar and Grill
