@@ -19,7 +19,9 @@ import { embedText } from "../_shared/embeddings.ts";
 const BATCH_SIZE = 10;
 // A one-off backfill (kamu_dataset/backfill_embeddings.py) may ask for a
 // bigger batch with { "batch_size": n }; the cron job always uses the default.
-const MAX_BATCH_SIZE = 100;
+// Measured locally: ~0.12s CPU per chunk, and the worker is killed at its
+// ~2s CPU limit (25 failed, 20 passed), so bigger batches fail, not speed up.
+const MAX_BATCH_SIZE = 20;
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {

@@ -136,7 +136,7 @@ def main() -> None:
     parser.add_argument("--service-key", required=True)
     parser.add_argument("--vibe-only", action="store_true")
     parser.add_argument("--chunks", action="store_true")
-    parser.add_argument("--batch-size", type=int, default=50)
+    parser.add_argument("--batch-size", type=int, default=15)  # function caps at 20
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument(
         "--checkpoint", default=str(Path(__file__).with_name(".vibe_only_done.txt"))
