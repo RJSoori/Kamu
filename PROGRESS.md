@@ -13,7 +13,9 @@ Docker Desktop must be running. Start the stack from `kamu/`: `supabase.exe star
 
 ## Job 1: demo dataset + facilities
 
-**Status: done on local Supabase. Waiting at Checkpoint 1 (live project).**
+**Status: Checkpoint 1 approved 2026-12-29. Steps 1-5 below are applied on live; step 6 (embeddings) is waiting for the user to run it with the service-role key.**
+
+Live after loading: 564 restaurants (558 demo), 5,742 menu items, 2,910 reviews, 27 MB (was 377 MB before the cron-history clean-up). Waiting for embeddings: 503 restaurants and 8,214 chunks. The cron job embeds chunks by itself at 10 a minute (about 14 hours); restaurants need the backfill script.
 
 | Step | Status |
 |---|---|
@@ -35,7 +37,7 @@ Search test (50 searches): hit@5 / precision@5 / MRR
 Database size: local 14 MB before, 37 MB after loading and embedding (+23 MB).
 Live (read-only check): 377 MB, of which **363 MB is `cron.job_run_details`**. Fixed by the migration `20261229120200_purge_cron_history.sql` and a one-off clean-up at the checkpoint.
 
-### Checkpoint 1: what is waiting for a yes
+### Checkpoint 1 (approved; `db push` was run with `--skip-vault` so live Vault secrets weren't overwritten)
 
 1. `supabase db push`: three migrations: facilities + is_demo; search_chunks read-only; daily cron-history purge.
 2. One-off: `delete from cron.job_run_details where end_time < now() - interval '7 days'`, then `vacuum full cron.job_run_details`.
