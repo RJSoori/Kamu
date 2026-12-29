@@ -3,7 +3,7 @@ seed: 42
 
 # Photos: Food-101 validation photos come from its training part; its official
 # test photos are used once, at the end.
-train_per_class: 200
+train_per_class: 500
 val_per_class: 50
 not_food_total: 600          # Places365 val photos, split 70/15/15
 near_duplicate_bits: 3       # dHash Hamming distance counted as the same photo

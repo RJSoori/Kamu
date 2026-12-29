@@ -3,11 +3,11 @@
 Made by `src/prepare_data.py`. Photos are not in Git.
 
 - Classes: 102 (101 Food-101 dishes + not_food)
-- Photos: 51042 (train 20572, val 5130, test 25340)
-- Food-101 per dish: train 198-200, val 49-50, test 250-250
+- Photos: 81275 (train 50805, val 5130, test 25340)
+- Food-101 per dish: train 495-500, val 49-50, test 250-250
 - not_food: train 419, val 90, test 90 from 30 Places365 scene types
 - Broken files skipped: 0
-- Duplicates dropped (exact / near, Hamming <= 3): val 0/10, train 1/48, exact copies within a split 0
+- Duplicates dropped (exact / near, Hamming <= 3): val 0/10, train 3/112, exact copies within a split 3
 
 Per-class counts: `reports/data_counts.csv`.
 

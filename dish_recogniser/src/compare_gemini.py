@@ -85,7 +85,9 @@ def ask_gemini(model: str, key: str, labels: list[str], photo: Path) -> dict:
         label = json.loads(text).get("label")
         usage = data.get("usageMetadata", {})
         return {"status": "ok", "label": label if label in labels else None, "raw": text, "seconds": round(seconds, 3),
-                "input_tokens": usage.get("promptTokenCount"), "output_tokens": usage.get("candidatesTokenCount"),
+                "input_tokens": usage.get("promptTokenCount"),
+                # Output is billed including thinking tokens.
+                "output_tokens": (usage.get("candidatesTokenCount") or 0) + (usage.get("thoughtsTokenCount") or 0),
                 "model_version": data.get("modelVersion", model)}
     except urllib.error.HTTPError as err:
         return {"status": f"http_{err.code}", "label": None, "raw": err.read().decode()[:500],
