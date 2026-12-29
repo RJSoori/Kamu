@@ -26,8 +26,8 @@ classes:
   caprese_salad: {name: Caprese Salad, category: Short eats, description: "An Italian salad of sliced layers served cold."}
   carrot_cake: {name: Carrot Cake, category: Desserts, description: "A spiced carrot cake, served in slices."}
   ceviche: {name: Ceviche, category: Short eats, description: "A chilled Latin American starter."}
-  cheese_plate: {name: Cheese Plate, category: Short eats, description: "A selection of cheeses served on a board with accompaniments."}
   cheesecake: {name: Cheesecake, category: Desserts, description: "A rich cheesecake, served in slices."}
+  cheese_plate: {name: Cheese Plate, category: Short eats, description: "A selection of cheeses served on a board with accompaniments."}
   chicken_curry: {name: Chicken Curry, category: Mains, description: "Chicken cooked in a spiced curry sauce."}
   chicken_quesadilla: {name: Chicken Quesadilla, category: Mains, description: "A folded and grilled wrap with a chicken filling, cut into wedges."}
   chicken_wings: {name: Chicken Wings, category: Short eats, description: "Chicken wings cooked and coated in a sauce or seasoning."}
