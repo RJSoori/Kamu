@@ -164,7 +164,7 @@ def main() -> None:
     cost_1000 = 1000 * (in_tok * args.input_price + out_tok * args.output_price) / 1e6
     pct = lambda v: f"{v:.1%}"  # noqa: E731
     table = [
-        ("Top-1 accuracy (unsure counts as wrong)", pct((df.ours == true).mean()), pct((gem == true).mean())),
+        ("Top-1 accuracy (ours: its best guess, even when unsure; Gemini: \"unsure\" counts as wrong)", pct((df.ours == true).mean()), pct((gem == true).mean())),
         ("Macro F1 (over the 100 true classes)", f"{f1_score(true, df.ours, labels=present, average='macro', zero_division=0):.3f}",
          f"{f1_score(true, gem, labels=present, average='macro', zero_division=0):.3f}"),
         ("Said unsure / not accepted", pct(1 - df.ours_accepted.mean()), pct((gem == 'unsure').mean())),
@@ -186,6 +186,12 @@ def main() -> None:
         *[f"| {name} | {a} | {b} |" for name, a, b in table], "",
         f"Gemini tokens per photo: {in_tok:.0f} in, {out_tok:.0f} out on average. "
         f"Prices used: ${args.input_price}/1M input, ${args.output_price}/1M output ({args.price_source}).", "",
+        f"**As Kamu uses them** (our model when it is sure, Gemini only when it is unsure): "
+        f"{int((df.ours.where(df.ours_accepted, gem) == true).sum())} of {len(df)} correct, with Gemini called for "
+        f"{int((~df.ours_accepted).sum())} of {len(df)} photos. Gemini got "
+        f"{int((gem[~df.ours_accepted] == true[~df.ours_accepted]).sum())} of those {int((~df.ours_accepted).sum())} right.", "",
+        "Gemini is the more accurate on its own. Food-101 has been public since 2014, so Gemini may have seen these "
+        "photos during its training; our model has never seen the test photos.", "",
         "With 100 photos, one photo is one percentage point, so small differences are noise.",
         "Every reply: `gemini_replies/` (not in Git). Per photo: `gemini_comparison.csv`.",
     ]
