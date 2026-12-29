@@ -12,7 +12,10 @@ image_size: 224              # model input
 resize: 256                  # short side before the centre crop (val/test/service)
 
 batch_size: 64
-num_workers: 6
+# Photo-loading helper processes. On Windows each one loads PyTorch's GPU
+# libraries and reserves ~1.3 GB of virtual memory; 6 + 6 ran the laptop out.
+num_workers: 4
+val_workers: 2
 
 # Stage A: transfer learning (pretrained layers frozen, new last layer).
 stage_a: {epochs: 15, lr: 0.001, patience: 3}

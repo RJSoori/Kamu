@@ -230,7 +230,8 @@ def main() -> None:
     generator = torch.Generator().manual_seed(cfg["seed"])
     loaders = {
         s: DataLoader(d, batch_size=cfg["batch_size"], shuffle=s == "train", generator=generator if s == "train" else None,
-                      num_workers=cfg["num_workers"], pin_memory=True, persistent_workers=True)
+                      num_workers=cfg["num_workers"] if s == "train" else cfg["val_workers"],
+                      pin_memory=True, persistent_workers=True)
         for s, d in datasets.items()
     }
     weights = class_weights(datasets["train"].targets, len(classes))

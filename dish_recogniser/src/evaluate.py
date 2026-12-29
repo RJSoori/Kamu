@@ -104,7 +104,7 @@ def main() -> None:
     def logits_for(split: str):
         frame = manifest[manifest.split == split].reset_index(drop=True)
         loader = DataLoader(Photos(frame, classes, cfg, train=False), batch_size=cfg["batch_size"],
-                            num_workers=cfg["num_workers"])
+                            num_workers=cfg["val_workers"])
         logits, targets = predict(model, loader, device)
         return frame, logits, targets
 
