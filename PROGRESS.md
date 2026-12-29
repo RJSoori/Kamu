@@ -48,24 +48,23 @@ Live (read-only check): 377 MB, of which **363 MB is `cron.job_run_details`**. F
 
 ## Job 2: dish recogniser
 
-**Status: code written and tested; waiting for downloads (Food-101 5 GB, PyTorch GPU 2.6 GB) on a ~0.5 MB/s connection.**
+**Status: model trained and tested; Gemini comparison running; then the demo run-through, DEMO_NOTES.md and Checkpoint 3.**
 
-Python venv: `dish_recogniser/.venv` (git-ignored). Run everything from `dish_recogniser/` with `.venv/Scripts/python`.
+Python venv: `dish_recogniser/.venv` (git-ignored, PyTorch 2.14.1+cu126). Run from `dish_recogniser/` with `.venv/Scripts/python`.
+Data (git-ignored): `data/raw/food-101/` (unpacked, MD5 checked), `data/raw/places365/`, `data/prepared/`, `data/manifest.csv`.
+Model files (git-ignored): `models/dish_model.onnx`, `models/model_meta.json`, `models/stage_*_best.pt`, `models/test_logits.npz`; the 200-photo run is kept in `models/run_200/`.
 
 | Step | Status |
 |---|---|
-| 0. Read the repo | Done. Photos upload browser -> Storage `owners/<uid>/`; `menu_items` has name, description, price, photo_url, category (free text); no halal/veg/allergy/spice columns, so only price must never be filled. Categories: `SUGGESTED_MENU_CATEGORIES` (6). Daily limits in `_shared/owner.ts` |
-| 1. Photos | Places365 val downloaded + unpacked; 600 not_food photos chosen from 30 scene types and **all checked by eye** (10 showing food/drink swapped out, replacements checked). Food-101 downloading to `data/raw/food-101.tar.gz` (resumable: `curl -C -`) |
-| 2. Training | `src/train.py` written (Stage A transfer learning, Stage B fine-tuning, resumable). Not run yet |
-| 3. Test | `src/evaluate.py` written (temperature, threshold on val, test once). Not run yet |
-| 3b. Gemini comparison | Not started |
-| 4. Service | `service/main.py` + Dockerfile + 16 tests passing (fake model) |
-| 5. Connect to Kamu | Migration `20261229130000_dish_recogniser.sql` (dish_catalog 102 rows, dish_predictions, RLS); pgTAP 16/16 (all 107 pass); Edge Function `recognise-dish` + 10 Node tests; owner form fills empty fields, "AI suggestion", top 3, "Please add" price; 85 owner tests pass |
-| 6. Finish | Not started |
-
-Next, in order: unpack Food-101 -> `src/prepare_data.py` -> `pytest tests` -> `src/train.py --time-batch` -> `src/train.py` -> `src/evaluate.py` -> `src/export_onnx.py` -> Gemini comparison -> local end-to-end test -> one-command demo -> MODEL_CARD.md, DEMO_NOTES.md -> Checkpoint 3.
-
-PyTorch GPU wheel: downloading in 32 parallel pieces (the PyTorch CDN limits each connection) with `scratchpad/pdownload.py`, checked against the official SHA-256. CPU PyTorch from PyPI is used meanwhile for smoke tests.
+| 0. Read the repo | Done |
+| 1. Photos | Done. 50,805 train / 5,130 val / 25,340 test; 600 not_food checked by eye; no-overlap test passes |
+| 2. Training | Done. 500 photos per dish; Stage B (fine-tuning) chosen, val macro F1 0.754 (Stage A 0.661; 200-photo run 0.685) |
+| 3. Test (once) | Done. Top-1 80.0%, top-3 92.0%, macro F1 0.801, 73.8% accepted at 92.5% correct; not_food 95.6%. `reports/test_results.md` |
+| 3b. Gemini comparison | Running (`gemini-3.5-flash-lite`, 100 photos) |
+| ONNX | Done. Same top-1 as PyTorch on 200/200; 16.5 MB |
+| 4. Service | Done. 22 tests pass (incl. real model) |
+| 5. Connect to Kamu | Done. All five paths work on local Supabase (`reports/e2e_local.md`) |
+| 6. Finish | MODEL_CARD.md done; demo run-through, DEMO_NOTES.md, Checkpoint 3 next |
 
 ## Decisions
 
@@ -95,6 +94,8 @@ PyTorch GPU wheel: downloading in 32 parallel pieces (the PyTorch CDN limits eac
 
 ## Problems
 
+- Training first hung: 6+6 photo-loading helpers on Windows each reserve ~1.3 GB of virtual memory, plus Docker's 7.5 GB, ran out. Now 4+2, and local Supabase was stopped while training.
+- Food-101 lists `cheesecake` before `cheese_plate`; the config now follows the dataset's order.
 - Job 2 downloads are slow (~0.3-1 MB/s total). PyTorch's own CDN gives ~20-100 KB/s per connection, so the wheel is fetched in parallel pieces.
 
 - `npx supabase` fails on this machine (no Windows binary in the npx install). Worked around with a local install (above).
