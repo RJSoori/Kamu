@@ -145,6 +145,7 @@ export default async function MenuPage({
           <MenuItemForm
             action={createMenuItemAction.bind(null, restaurant.id)}
             ownerId={owner.id}
+            restaurantId={restaurant.id}
             categories={categories}
             submitLabel="Add to menu"
           />

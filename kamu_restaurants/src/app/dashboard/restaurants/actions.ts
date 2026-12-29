@@ -7,6 +7,7 @@ import {
   createMenuItem,
   deleteMenuItem,
   getMenuItem,
+  recordDishChoice,
   updateMenuItem,
 } from "@/lib/data/menu-items";
 import {
@@ -21,6 +22,12 @@ import {
   parseMenuItemForm,
   parseRestaurantForm,
 } from "@/lib/validation/restaurant";
+
+/** The dish-recogniser log row this form's suggestion came from, if any. */
+function dishPredictionId(formData: FormData): number | null {
+  const id = Number(formData.get("dish_prediction_id"));
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
 
 export interface DashboardFormState {
   error: string | null;
@@ -180,6 +187,9 @@ export async function createMenuItemAction(
     return failure(SAVE_FAILED);
   }
 
+  const predictionId = dishPredictionId(formData);
+  if (predictionId) await recordDishChoice(predictionId, parsed.data.item_name);
+
   revalidatePath(`/dashboard/restaurants/${restaurantId}/menu`);
   return {
     error: null,
@@ -216,6 +226,9 @@ export async function updateMenuItemAction(
     console.error("updateMenuItemAction failed:", saveError);
     return failure(SAVE_FAILED);
   }
+
+  const predictionId = dishPredictionId(formData);
+  if (predictionId) await recordDishChoice(predictionId, parsed.data.item_name);
 
   revalidatePath(`/dashboard/restaurants/${restaurantId}/menu`);
   redirect(`/dashboard/restaurants/${restaurantId}/menu?saved=1`);

@@ -32,6 +32,7 @@ export function PhotoUploadField({
   defaultUrl,
   disabled,
   onUploadingChange,
+  onUploaded,
 }: {
   name: string;
   label: string;
@@ -39,6 +40,8 @@ export function PhotoUploadField({
   defaultUrl?: string | null;
   disabled?: boolean;
   onUploadingChange?: (uploading: boolean) => void;
+  /** Called with the public URL after each successful upload. */
+  onUploaded?: (url: string) => void;
 }) {
   const [url, setUrl] = useState(defaultUrl ?? "");
   const [uploading, setUploading] = useState(false);
@@ -82,7 +85,9 @@ export function PhotoUploadField({
       return;
     }
 
-    setUrl(supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl);
+    const publicUrl = supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl;
+    setUrl(publicUrl);
+    onUploaded?.(publicUrl);
   }
 
   return (

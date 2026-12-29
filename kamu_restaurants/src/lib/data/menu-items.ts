@@ -133,3 +133,18 @@ export async function deleteMenuItem(
     throw new Error(error.message);
   }
 }
+
+/**
+ * Notes the name the owner actually saved on their dish-recogniser log row,
+ * so suggestions can be compared with what owners chose. RLS limits this to
+ * the owner's own rows and the column grant to final_name. Never throws:
+ * a missed log line must not fail the save.
+ */
+export async function recordDishChoice(predictionId: number, finalName: string): Promise<void> {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("dish_predictions")
+    .update({ final_name: finalName.slice(0, 120) })
+    .eq("id", predictionId);
+  if (error) console.error("recordDishChoice failed:", error.message);
+}

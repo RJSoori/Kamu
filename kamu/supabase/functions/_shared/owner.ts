@@ -1,5 +1,5 @@
 // Shared by the owner-app AI functions (menu-import, listing-assist,
-// listing-coach): who's calling, may they edit, and have they used up
+// listing-coach, recognise-dish): who's calling, may they edit, and have they used up
 // today's AI allowance.
 import {
   createClient,
@@ -10,12 +10,13 @@ export type AiFeature =
   | "menu_import"
   | "listing_check"
   | "listing_suggest"
-  | "listing_coach";
+  | "listing_coach"
+  | "dish_recognise";
 
 // Per owner per 24h, to protect the free Gemini quota. The three listing
 // features share one allowance.
 const LISTING: AiFeature[] = ["listing_check", "listing_suggest", "listing_coach"];
-const LIMITS = { menu_import: 10, listing: 20 };
+const LIMITS: Record<string, number> = { menu_import: 10, listing: 20, dish_recognise: 40 };
 
 export interface OwnerCaller {
   ownerId: string;
@@ -53,7 +54,7 @@ export async function takeDailyQuota(
   feature: AiFeature,
 ): Promise<boolean> {
   const group = LISTING.includes(feature) ? LISTING : [feature];
-  const limit = LISTING.includes(feature) ? LIMITS.listing : LIMITS.menu_import;
+  const limit = LISTING.includes(feature) ? LIMITS.listing : LIMITS[feature];
 
   const { count, error: countError } = await service
     .from("owner_ai_usage")

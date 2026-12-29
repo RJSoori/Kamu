@@ -57,6 +57,7 @@ export default async function EditMenuItemPage({
         action={updateMenuItemAction.bind(null, restaurant.id, item.id)}
         item={item}
         ownerId={owner.id}
+        restaurantId={restaurant.id}
         categories={categories}
         submitLabel="Save item"
       />

@@ -6,8 +6,11 @@ import {
   answerCoach,
   checkListing,
   readMenuPhoto,
+  recogniseDish,
   startCoach,
   suggestListing,
+  type AiResult,
+  type DishRecognition,
   type ImportedMenuItem,
   type ListingForm,
 } from "@/lib/data/ai-help";
@@ -59,14 +62,38 @@ export async function readMenuPhotoAction(
     return { error: "This restaurant wasn't found in your account.", items: null };
   }
 
-  // The function takes the storage path, not a URL: "owners/<uid>/<file>".
-  const bucketUrl = `${env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/`;
-  const result = await readMenuPhoto(restaurantId, photo.data.slice(bucketUrl.length));
+  const result = await readMenuPhoto(restaurantId, storagePath(photo.data));
   if (!result.ok) return { error: result.error, items: null };
   if (!result.data.is_menu || result.data.items.length === 0) {
     return { error: "No menu items found on that photo. Try a clearer, straight-on photo.", items: null };
   }
   return { error: null, items: result.data.items };
+}
+
+/** The functions take the storage path, not a URL: "owners/<uid>/<file>". */
+function storagePath(photoUrl: string): string {
+  const bucketUrl = `${env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/`;
+  return photoUrl.slice(bucketUrl.length);
+}
+
+// ---------------------------------------------------------- dish recogniser
+
+/** Suggests a name, category and description for an uploaded dish photo. Nothing is saved. */
+export async function recogniseDishAction(
+  restaurantId: string,
+  photoUrl: string,
+): Promise<AiResult<DishRecognition>> {
+  const { owner, error } = await ownerOrError();
+  if (!owner) return { ok: false, error: error ?? "Sign in again." };
+
+  const photo = parsePhotoUrl(photoUrl, ownerPhotoUrlPrefix(owner.id));
+  if (!photo.ok || !photo.data) {
+    return { ok: false, error: photo.ok ? "Upload a photo first." : photo.error };
+  }
+  if (!(await getMyRestaurant(owner.id, restaurantId))) {
+    return { ok: false, error: "This restaurant wasn't found in your account." };
+  }
+  return recogniseDish(restaurantId, storagePath(photo.data));
 }
 
 export interface MenuSaveState {

@@ -3,8 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 
 /*
  * Calls to the owner AI Edge Functions in ../kamu/supabase/functions:
- * menu-import, listing-assist (Version 1, the workflow) and listing-coach
- * (Version 2, the agent). Each forwards the owner's session, so the
+ * menu-import, recognise-dish, listing-assist (Version 1, the workflow) and
+ * listing-coach (Version 2, the agent). Each forwards the owner's session, so the
  * functions check the owner and their restaurant themselves. Never throws:
  * failures come back as { error } with a message for the owner.
  */
@@ -72,6 +72,28 @@ async function invoke<T>(name: string, body: Record<string, unknown>): Promise<A
 
 export function readMenuPhoto(restaurantId: string, photoPath: string) {
   return invoke<{ is_menu: boolean; items: ImportedMenuItem[] }>("menu-import", {
+    restaurant_id: restaurantId,
+    photo_path: photoPath,
+  });
+}
+
+/** What the dish recogniser may fill in. Never price or dietary details. */
+export interface DishSuggestion {
+  name: string | null;
+  category: string | null;
+  description: string | null;
+}
+
+export interface DishRecognition {
+  source: "model" | "gemini" | "none";
+  not_food: boolean;
+  suggestion: DishSuggestion | null;
+  alternatives: DishSuggestion[];
+  prediction_id: number | null;
+}
+
+export function recogniseDish(restaurantId: string, photoPath: string) {
+  return invoke<DishRecognition>("recognise-dish", {
     restaurant_id: restaurantId,
     photo_path: photoPath,
   });
