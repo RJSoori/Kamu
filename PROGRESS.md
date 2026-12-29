@@ -1,6 +1,6 @@
 # Kamu autopilot progress
 
-Plan: `docs/kamu-autopilot-guide.md`. Branch: `feature/demo-dataset` (from `dev`).
+Plan: `docs/kamu-autopilot-guide.md`. Job 1 (`feature/demo-dataset`) is merged into `dev`. Job 2 branch: `feature/dish-recogniser` (from `dev`).
 
 ## Continue in a new session
 
@@ -48,7 +48,24 @@ Live (read-only check): 377 MB, of which **363 MB is `cron.job_run_details`**. F
 
 ## Job 2: dish recogniser
 
-Not started (Job 1 first).
+**Status: code written and tested; waiting for downloads (Food-101 5 GB, PyTorch GPU 2.6 GB) on a ~0.5 MB/s connection.**
+
+Python venv: `dish_recogniser/.venv` (git-ignored). Run everything from `dish_recogniser/` with `.venv/Scripts/python`.
+
+| Step | Status |
+|---|---|
+| 0. Read the repo | Done. Photos upload browser -> Storage `owners/<uid>/`; `menu_items` has name, description, price, photo_url, category (free text); no halal/veg/allergy/spice columns, so only price must never be filled. Categories: `SUGGESTED_MENU_CATEGORIES` (6). Daily limits in `_shared/owner.ts` |
+| 1. Photos | Places365 val downloaded + unpacked; 600 not_food photos chosen from 30 scene types and **all checked by eye** (10 showing food/drink swapped out, replacements checked). Food-101 downloading to `data/raw/food-101.tar.gz` (resumable: `curl -C -`) |
+| 2. Training | `src/train.py` written (Stage A transfer learning, Stage B fine-tuning, resumable). Not run yet |
+| 3. Test | `src/evaluate.py` written (temperature, threshold on val, test once). Not run yet |
+| 3b. Gemini comparison | Not started |
+| 4. Service | `service/main.py` + Dockerfile + 16 tests passing (fake model) |
+| 5. Connect to Kamu | Migration `20261229130000_dish_recogniser.sql` (dish_catalog 102 rows, dish_predictions, RLS); pgTAP 16/16 (all 107 pass); Edge Function `recognise-dish` + 10 Node tests; owner form fills empty fields, "AI suggestion", top 3, "Please add" price; 85 owner tests pass |
+| 6. Finish | Not started |
+
+Next, in order: unpack Food-101 -> `src/prepare_data.py` -> `pytest tests` -> `src/train.py --time-batch` -> `src/train.py` -> `src/evaluate.py` -> `src/export_onnx.py` -> Gemini comparison -> local end-to-end test -> one-command demo -> MODEL_CARD.md, DEMO_NOTES.md -> Checkpoint 3.
+
+PyTorch GPU wheel: downloading in 32 parallel pieces (the PyTorch CDN limits each connection) with `scratchpad/pdownload.py`, checked against the official SHA-256. CPU PyTorch from PyPI is used meanwhile for smoke tests.
 
 ## Decisions
 
@@ -70,8 +87,15 @@ Not started (Job 1 first).
 - **Batch size:** measured on the local edge runtime: about 0.12 s CPU per chunk, and the worker is killed at about 2 s. So `embed-chunks` caps the batch at 20 and the backfill uses 15. Speed comes from calling back-to-back, not from bigger batches. Nothing to restore.
 - **search_chunks privileges:** an older pgTAP test expected anon to have no write privilege, but Supabase's default privileges grant it (RLS still blocked the rows). Added a revoke migration; the test answers are unchanged.
 - **Cron history:** added a daily purge that keeps 7 days.
+- **Dish catalogue categories:** only Kamu's six (`SUGGESTED_MENU_CATEGORIES`); starters, salads, soups-as-sides and snacks go under "Short eats". Descriptions avoid naming any ingredient not in the dish name (a test checks banned words; the ingredient rule was checked by hand).
+- **Gemini reply check:** the Edge Functions validate by hand (like `menu-import/menu.ts`), not with Zod; `recognise-dish/dish.ts` keeps only name/category/description/is_food and drops marketing words and dietary claims. Code pattern beats the guide.
+- **Service input:** `/predict` takes the raw photo bytes, not multipart, so nothing is spooled to a temp file on disk.
+- **Daily limit:** `dish_recognise` 40 a day per owner (the model costs nothing; Gemini runs only when it is unsure).
+- **not_food:** Places365 can't supply menus or empty plates (in the detail guide's list); noted as a limit.
 
 ## Problems
+
+- Job 2 downloads are slow (~0.3-1 MB/s total). PyTorch's own CDN gives ~20-100 KB/s per connection, so the wheel is fetched in parallel pieces.
 
 - `npx supabase` fails on this machine (no Windows binary in the npx install). Worked around with a local install (above).
 - On live, the first `embed-chunks` call after a cold start hit the CPU limit (546). The backfill now retries 3 times; the run used `--batch-size 10`.

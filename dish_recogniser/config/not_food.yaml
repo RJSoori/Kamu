@@ -40,5 +40,16 @@ categories:
   - apartment_building/outdoor
 
 # Files removed after looking through them because they show food
-# (filled in by hand after the visual check; see reports/data_summary.md).
-exclude: []
+# Checked by eye on contact sheets of all 600 chosen photos (2026-12-29): these show food
+# or drink (canned food, drinks shelves, a fruit stall, food pictures on shop signs).
+exclude:
+  - Places365_val_00035512.jpg   # places365/bookstore
+  - Places365_val_00034524.jpg   # places365/hardware_store
+  - Places365_val_00015408.jpg   # places365/hardware_store
+  - Places365_val_00027112.jpg   # places365/shopfront
+  - Places365_val_00018713.jpg   # places365/shopfront
+  - Places365_val_00033194.jpg   # places365/shopfront
+  - Places365_val_00001992.jpg   # places365/shopfront
+  - Places365_val_00032045.jpg   # places365/pharmacy
+  - Places365_val_00020968.jpg   # places365/pharmacy
+  - Places365_val_00024956.jpg   # places365/pharmacy
