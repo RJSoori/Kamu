@@ -13,9 +13,9 @@ Docker Desktop must be running. Start the stack from `kamu/`: `supabase.exe star
 
 ## Job 1: demo dataset + facilities
 
-**Status: Checkpoint 1 approved 2026-12-29. Steps 1-5 below are applied on live; step 6 (embeddings) is waiting for the user to run it with the service-role key.**
+**Status: done on live 2026-12-29. All 6 checkpoint steps applied; merged into `dev`.**
 
-Live after loading: 564 restaurants (558 demo), 5,742 menu items, 2,910 reviews, 27 MB (was 377 MB before the cron-history clean-up). Waiting for embeddings: 503 restaurants and 8,214 chunks. The cron job embeds chunks by itself at 10 a minute (about 14 hours); restaurants need the backfill script.
+Live after loading: 564 restaurants (558 demo), 5,742 menu items, 2,910 reviews, 27 MB (was 377 MB before the cron-history clean-up). After the backfill (read-only check): 0 of 8,628 chunks waiting; 3 restaurants have no embedding because they have no vibe text and no facilities (`d3000000-...010`, `...017`, `...057`), so they don't show in mood search. Live is 44 MB. A live mood search for "play pool" with the pool-table filter returns pool bars.
 
 | Step | Status |
 |---|---|
@@ -37,7 +37,7 @@ Search test (50 searches): hit@5 / precision@5 / MRR
 Database size: local 14 MB before, 37 MB after loading and embedding (+23 MB).
 Live (read-only check): 377 MB, of which **363 MB is `cron.job_run_details`**. Fixed by the migration `20261229120200_purge_cron_history.sql` and a one-off clean-up at the checkpoint.
 
-### Checkpoint 1 (approved; `db push` was run with `--skip-vault` so live Vault secrets weren't overwritten)
+### Checkpoint 1 (approved and applied; `db push` was run with `--skip-vault` so live Vault secrets weren't overwritten)
 
 1. `supabase db push`: three migrations: facilities + is_demo; search_chunks read-only; daily cron-history purge.
 2. One-off: `delete from cron.job_run_details where end_time < now() - interval '7 days'`, then `vacuum full cron.job_run_details`.
@@ -74,7 +74,9 @@ Not started (Job 1 first).
 ## Problems
 
 - `npx supabase` fails on this machine (no Windows binary in the npx install). Worked around with a local install (above).
+- On live, the first `embed-chunks` call after a cold start hit the CPU limit (546). The backfill now retries 3 times; the run used `--batch-size 10`.
 - The embed functions sometimes return a 500 or 503 on the local runtime (2 calls in 500). Re-running the backfill picks them up.
 - Edge Functions weren't type-checked (no Deno on this machine). Three of them ran against real data; `ask-kamu` loads but needs a Gemini key to test its facility filter.
 - The customer home page lists every restaurant with no limit (about 564 on live after loading). It works, but the page gets long and slow. Not fixed, because the guide doesn't ask for it.
+- The live service-role key was pasted into the chat in an error message. Consider rotating it after the demo (this also changes the anon key in all three apps' `.env.local`).
 - No `GEMINI_API_KEY` in `kamu/.env.local`: not needed for Job 1; needed for Job 2's Gemini backup and comparison.
