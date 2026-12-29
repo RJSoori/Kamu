@@ -109,7 +109,7 @@ def embed_restaurants(args) -> None:
 
 
 def embed_chunks(args) -> None:
-    started, total = time.time(), 0
+    started, total, failures = time.time(), 0, 0
     while True:
         batch_started = time.time()
         status, result = call(
@@ -118,7 +118,14 @@ def embed_chunks(args) -> None:
             {"batch_size": args.batch_size},
         )
         if status != 200:
-            sys.exit(f"embed-chunks failed: {status} {result}")
+            # A cold start (loading the model) can hit the CPU limit; a retry usually works.
+            failures += 1
+            if failures > 3:
+                sys.exit(f"embed-chunks failed: {status} {result}")
+            print(f"  embed-chunks {status}, retrying ({failures}/3)")
+            time.sleep(5)
+            continue
+        failures = 0
         embedded = result["embedded"]
         total += embedded
         print(
