@@ -17,16 +17,21 @@ Deno.serve(async (req: Request) => {
   let query: string;
   let area: string | null;
   let price: string | null;
+  let facilities: string[] | null;
   try {
     const body = await req.json();
     query = String(body.query ?? "").trim();
     // Optional exact-match filters.
     area = body.area ? String(body.area).slice(0, 100) : null;
     price = body.price ? String(body.price).slice(0, 10) : null;
+    // Facility keys (facility_types.key); every one must be present.
+    facilities = Array.isArray(body.facilities) && body.facilities.length > 0
+      ? body.facilities.slice(0, 10).map((f: unknown) => String(f).slice(0, 40))
+      : null;
     if (!query) throw new Error();
   } catch {
     return json(
-      { error: "Body must be { query: string, area?: string, price?: string }" },
+      { error: "Body must be { query: string, area?: string, price?: string, facilities?: string[] }" },
       400,
     );
   }
@@ -57,6 +62,7 @@ Deno.serve(async (req: Request) => {
     match_count: MATCH_COUNT,
     filter_area: area,
     filter_price: price,
+    filter_facilities: facilities,
   });
 
   if (error) {

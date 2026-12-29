@@ -185,6 +185,9 @@ export function parsePhotoUrl(
 // ---------------------------------------------------------------------
 
 export const PRICE_RANGES = ["$", "$$", "$$$"] as const;
+// Keep in step with the restaurants_noise_level check in the
+// facilities_and_demo migration.
+export const NOISE_LEVELS = ["quiet", "moderate", "lively", "loud"] as const;
 export const VIBE_MIN_LENGTH = 80;
 
 const restaurantSchema = z
@@ -234,6 +237,19 @@ const restaurantSchema = z
         `Vibe description must be at least ${VIBE_MIN_LENGTH} characters: describe the feel, who it suits and a dish to try.`,
       )
       .max(1000, "Vibe description must be at most 1000 characters."),
+    noise_level: z
+      .string()
+      .refine(
+        (value) => value === "" || (NOISE_LEVELS as readonly string[]).includes(value),
+        "Choose a noise level.",
+      )
+      .transform((value) => value || null),
+    // Keys only; the restaurants_check_facilities trigger rejects any key
+    // that isn't in facility_types.
+    facilities: z
+      .array(z.string().regex(/^[a-z_]{1,40}$/, "Choose facilities from the list."))
+      .max(40, "Choose facilities from the list.")
+      .transform((list) => [...new Set(list)]),
     is_published: z.boolean(),
   })
   .refine((value) => (value.latitude === null) === (value.longitude === null), {
@@ -258,6 +274,8 @@ export function parseRestaurantForm(
     longitude: field(formData, "longitude"),
     cuisine_type: field(formData, "cuisine_type"),
     vibe_description: field(formData, "vibe_description"),
+    noise_level: field(formData, "noise_level"),
+    facilities: formData.getAll("facility").map(String),
     is_published: formData.get("is_published") === "on",
   });
   if (!parsed.success) {

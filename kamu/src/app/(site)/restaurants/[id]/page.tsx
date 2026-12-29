@@ -20,6 +20,8 @@ import {
   PRICE_LABELS,
 } from "@/components/site/RestaurantCard";
 import { ReportButton } from "@/components/site/ReportButton";
+import { DemoDataNote } from "@/components/site/DemoDataNote";
+import { getFacilityTypes } from "@/lib/data/facilities";
 
 const DAY_LABELS: Record<string, string> = {
   mon: "Monday",
@@ -48,12 +50,17 @@ export default async function RestaurantDetailPage({
     data: { user },
   } = await supabase.auth.getUser();
 
-  const [menuItems, saved, reviews, myReview] = await Promise.all([
+  const [menuItems, saved, reviews, myReview, facilityTypes] = await Promise.all([
     getMenuItemsByRestaurant(id),
     user ? isRestaurantSaved(id) : Promise.resolve(false),
     getReviewsByRestaurant(id),
     user ? getMyReviewForRestaurant(id) : Promise.resolve(null),
+    getFacilityTypes(),
   ]);
+  // In facility_types order, labelled.
+  const facilities = facilityTypes.filter((f) =>
+    restaurant.facilities.includes(f.key),
+  );
   const menuByCategory = groupByCategory(menuItems);
   const dayOrder = Object.keys(DAY_LABELS);
   const openingHours = Object.entries(restaurant.opening_hours ?? {}).sort(
@@ -70,6 +77,8 @@ export default async function RestaurantDetailPage({
         >
           ← All restaurants
         </Link>
+
+        {restaurant.is_demo ? <DemoDataNote single /> : null}
 
         <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white/85 shadow-lg shadow-slate-900/5">
           {restaurant.cover_photo_url ? (
@@ -139,6 +148,24 @@ export default async function RestaurantDetailPage({
                     {cuisine}
                   </span>
                 ))}
+              </div>
+            ) : null}
+
+            {facilities.length > 0 ? (
+              <div>
+                <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                  Facilities
+                </h2>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {facilities.map((facility) => (
+                    <li
+                      key={facility.key}
+                      className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700"
+                    >
+                      {facility.label}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ) : null}
 

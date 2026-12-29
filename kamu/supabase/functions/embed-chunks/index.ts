@@ -17,6 +17,11 @@ import { embedText } from "../_shared/embeddings.ts";
 // Small batches: 50 hit the free tier's compute limit (WORKER_RESOURCE_LIMIT)
 // mid-run. The cron job comes back a minute later for the rest.
 const BATCH_SIZE = 10;
+// A one-off backfill (kamu_dataset/backfill_embeddings.py) may ask for a
+// bigger batch with { "batch_size": n }; the cron job always uses the default.
+// Measured locally: ~0.12s CPU per chunk, and the worker is killed at its
+// ~2s CPU limit (25 failed, 20 passed), so bigger batches fail, not speed up.
+const MAX_BATCH_SIZE = 20;
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {
@@ -39,11 +44,16 @@ Deno.serve(async (req: Request) => {
     },
   );
 
+  const requested = Number((await req.json().catch(() => ({}))).batch_size);
+  const batchSize = Number.isInteger(requested) && requested > 0
+    ? Math.min(requested, MAX_BATCH_SIZE)
+    : BATCH_SIZE;
+
   const { data: pending, error: fetchError } = await admin
     .from("search_chunks")
     .select("id, content")
     .is("embedding", null)
-    .limit(BATCH_SIZE);
+    .limit(batchSize);
 
   if (fetchError) {
     return json({ error: fetchError.message }, 500);

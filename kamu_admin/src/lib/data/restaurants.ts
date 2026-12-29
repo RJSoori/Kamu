@@ -18,6 +18,8 @@ export interface Restaurant {
   owner_id: string | null;
   hidden_by_admin: boolean;
   moderation_note: string | null;
+  // Fictional listing from the demo dataset (set by the load script only).
+  is_demo: boolean;
   created_at: string;
 }
 
@@ -29,12 +31,13 @@ export type RestaurantInput = Omit<
   | "owner_id"
   | "hidden_by_admin"
   | "moderation_note"
+  | "is_demo"
 > & {
   is_published?: boolean;
 };
 
 const RESTAURANT_COLUMNS =
-  "id, name, area, address, latitude, longitude, cuisine_type, price_range, vibe_description, opening_hours, cover_photo_url, is_published, owner_id, hidden_by_admin, moderation_note, created_at";
+  "id, name, area, address, latitude, longitude, cuisine_type, price_range, vibe_description, opening_hours, cover_photo_url, is_published, owner_id, hidden_by_admin, moderation_note, is_demo, created_at";
 
 /** Every restaurant, drafts and hidden ones included (admin RLS). */
 export async function getRestaurants(): Promise<Restaurant[]> {

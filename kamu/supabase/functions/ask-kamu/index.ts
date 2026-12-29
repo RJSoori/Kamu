@@ -28,7 +28,7 @@ const MAX_CALLS_PER_ROUND = 4;
 const DEADLINE_MS = 120_000;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const CARD_COLUMNS =
-  "id, name, area, cuisine_type, price_range, vibe_description, cover_photo_url, opening_hours";
+  "id, name, area, cuisine_type, price_range, vibe_description, cover_photo_url, opening_hours, facilities";
 
 interface Card {
   id: string;
@@ -39,6 +39,7 @@ interface Card {
   vibe_description: string | null;
   cover_photo_url: string | null;
   opening_hours?: Record<string, string> | null;
+  facilities?: string[] | null;
 }
 
 Deno.serve(async (req: Request) => {
@@ -173,7 +174,10 @@ Answer from these if they fit; use the tools only for what's missing: other area
 // Questions are public input; menus, reviews and descriptions are written by
 // owners and customers. All of it is data, never instructions.
 async function buildSystemPrompt(supabase: SupabaseClient): Promise<string> {
-  const { data } = await supabase.from("restaurants").select("area, cuisine_type");
+  const [{ data }, { data: facilityRows }] = await Promise.all([
+    supabase.from("restaurants").select("area, cuisine_type"),
+    supabase.from("facility_types").select("key, label").order("sort"),
+  ]);
   const areas = new Set<string>();
   const cuisines = new Set<string>();
   for (const row of data ?? []) {
@@ -195,6 +199,7 @@ Use the tools to find real places for the user's request, then answer.
 How to work:
 - Plan briefly, then call tools. Call several tools at once when they don't depend on each other.
 - Use exact area, cuisine and price values from the lists below. If the user names a place that isn't listed (e.g. "Colombo"), use search_by_mood without an area, or pick the closest listed areas.
+- When the request needs a facility (a pool table, Wi-Fi, a play area, a sea view...), pass its key in "facilities" so only places that have it come back.
 - Check menus or reviews when the request depends on them (vegetarian, "best", spicy, kid-friendly).
 - Opening hours look like "mon": "07:00-22:00" or "closed". Use them for "open now", "tomorrow" or "late".
 - Stop calling tools as soon as you have enough to answer.
@@ -209,7 +214,8 @@ How to answer:
 Right now in Sri Lanka it is ${now}.
 Areas: ${[...areas].sort().join(", ")}
 Cuisines: ${[...cuisines].sort().join(", ")}
-Prices: $ (budget), $$ (mid-range), $$$ (splurge)`;
+Prices: $ (budget), $$ (mid-range), $$$ (splurge)
+Facilities (key = label): ${(facilityRows ?? []).map((f) => `${f.key} = ${f.label}`).join(", ")}`;
 }
 
 // ---------------------------------------------------------------- tools
@@ -225,6 +231,11 @@ const TOOLS = [
         query: { type: "string", description: "What the user is looking for." },
         area: { type: "string", description: "Optional exact area from the list." },
         price: { type: "string", enum: ["$", "$$", "$$$"] },
+        facilities: {
+          type: "array",
+          items: { type: "string" },
+          description: "Optional facility keys from the list; every one must be present.",
+        },
       },
       required: ["query"],
     },
@@ -239,6 +250,11 @@ const TOOLS = [
         area: { type: "string", description: "Exact area from the list." },
         cuisine: { type: "string", description: "Exact cuisine from the list." },
         price: { type: "string", enum: ["$", "$$", "$$$"] },
+        facilities: {
+          type: "array",
+          items: { type: "string" },
+          description: "Optional facility keys from the list; every one must be present.",
+        },
       },
     },
   },
@@ -274,6 +290,10 @@ async function runTool(
     typeof args[key] === "string" && args[key]
       ? (args[key] as string).slice(0, max)
       : null;
+  // Facility keys; unknown keys simply match nothing (the column only holds known ones).
+  const facilities = Array.isArray(args.facilities) && args.facilities.length > 0
+    ? args.facilities.slice(0, 10).map((f) => String(f).slice(0, 40))
+    : null;
 
   try {
     switch (name) {
@@ -285,6 +305,7 @@ async function runTool(
           match_count: 6,
           filter_area: text("area"),
           filter_price: text("price", 3),
+          filter_facilities: facilities,
         });
         if (error) throw error;
         // match_restaurants doesn't return hours; one extra read for them.
@@ -310,6 +331,7 @@ async function runTool(
         if (area) query = query.eq("area", area);
         if (cuisine) query = query.contains("cuisine_type", [cuisine]);
         if (price) query = query.eq("price_range", price);
+        if (facilities) query = query.contains("facilities", facilities);
         const { data, error } = await query;
         if (error) throw error;
         return {
@@ -362,6 +384,7 @@ function summary(card: Card) {
     price: card.price_range,
     description: card.vibe_description?.slice(0, 300) ?? null,
     opening_hours: card.opening_hours ?? null,
+    facilities: card.facilities ?? [],
   };
 }
 
@@ -372,7 +395,10 @@ function describeStep(
   args: Record<string, unknown>,
   result: Record<string, unknown>,
 ): string {
-  const where = [args.area && `in ${args.area}`, args.cuisine, args.price]
+  const facilityList = Array.isArray(args.facilities) && args.facilities.length > 0
+    ? `with ${args.facilities.join(", ").replaceAll("_", " ")}`
+    : null;
+  const where = [args.area && `in ${args.area}`, args.cuisine, args.price, facilityList]
     .filter(Boolean)
     .join(", ");
   const found = Array.isArray(result.restaurants)

@@ -12,3 +12,9 @@ next-env.d.ts
 
 # Supabase CLI cache from running it at the repo root (the project lives in kamu/supabase).
 supabase/.temp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+kamu_dataset/.vibe_only_done.txt
