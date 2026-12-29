@@ -97,6 +97,7 @@ Measured: model 16.5 MB, service ~94 MB memory, ~6 s cold start (laptop). Cheape
 - **Gemini reply check:** the Edge Functions validate by hand (like `menu-import/menu.ts`), not with Zod; `recognise-dish/dish.ts` keeps only name/category/description/is_food and drops marketing words and dietary claims. Code pattern beats the guide.
 - **Service input:** `/predict` takes the raw photo bytes, not multipart, so nothing is spooled to a temp file on disk.
 - **Daily limit:** `dish_recognise` 40 a day per owner (the model costs nothing; Gemini runs only when it is unsure).
+- **Menu sections (asked by the owner):** a database trigger saves "Main dishes", "Main course" and similar as "Mains", so imported menu cards and the dish recogniser share one section. Migration `20261229140000_menu_category_mains.sql`; applied locally only. Live needs Checkpoint 1.
 - **not_food:** Places365 can't supply menus or empty plates (in the detail guide's list); noted as a limit.
 
 ## Problems
