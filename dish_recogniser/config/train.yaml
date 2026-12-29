@@ -1,0 +1,23 @@
+# Fixed settings for prepare_data.py and train.py. Change here, not in code.
+seed: 42
+
+# Photos: Food-101 validation photos come from its training part; its official
+# test photos are used once, at the end.
+train_per_class: 200
+val_per_class: 50
+not_food_total: 600          # Places365 val photos, split 70/15/15
+near_duplicate_bits: 3       # dHash Hamming distance counted as the same photo
+
+image_size: 224              # model input
+resize: 256                  # short side before the centre crop (val/test/service)
+
+batch_size: 64
+num_workers: 6
+
+# Stage A: transfer learning (pretrained layers frozen, new last layer).
+stage_a: {epochs: 15, lr: 0.001, patience: 3}
+# Stage B: fine-tuning the last blocks with a much smaller learning rate.
+stage_b: {epochs: 12, lr: 0.0001, patience: 3, unfreeze_blocks: 3}
+
+# Confidence limit: the lowest one where accepted validation answers are this accurate.
+target_accuracy: 0.90

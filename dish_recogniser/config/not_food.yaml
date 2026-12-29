@@ -1,0 +1,44 @@
+# not_food photos: Places365 validation scenes of rooms, streets, offices,
+# shops and buildings. Scenes likely to show food (bakeries, markets, food
+# courts, kitchens, dining rooms, restaurants, cafes, bars, supermarkets,
+# delis, pantries) are left out on purpose.
+categories:
+  # rooms
+  - bedroom
+  - living_room
+  - bathroom
+  - corridor
+  - classroom
+  - conference_room
+  - home_office
+  - hotel_room
+  - lobby
+  - waiting_room
+  - staircase
+  # streets
+  - street
+  - alley
+  - crosswalk
+  - downtown
+  - parking_lot
+  - residential_neighborhood
+  # offices
+  - office
+  - office_cubicles
+  - computer_room
+  # shops
+  - bookstore
+  - clothing_store
+  - hardware_store
+  - shoe_shop
+  - shopfront
+  - jewelry_shop
+  - pharmacy
+  # buildings
+  - building_facade
+  - office_building
+  - apartment_building/outdoor
+
+# Files removed after looking through them because they show food
+# (filled in by hand after the visual check; see reports/data_summary.md).
+exclude: []

@@ -1,0 +1,115 @@
+# The model's classes, in training order, and the dish_catalog rows built from them.
+# Adding or removing a class means training again. Nothing else hard-codes the count.
+#
+# Keys must match Food-101's meta/classes.txt exactly (prepare_data.py checks),
+# plus not_food. Categories come from Kamu's SUGGESTED_MENU_CATEGORIES only.
+# Descriptions stay general: no meat or ingredient unless it is in the dish name,
+# and no "delicious", "fresh" or "homemade" (tests/test_catalog.py checks the words).
+
+version: 1
+categories: [Mains, Short eats, Rice & curry, Kottu, Beverages, Desserts]
+
+classes:
+  apple_pie: {name: Apple Pie, category: Desserts, description: "A baked pastry with an apple filling, often served in slices."}
+  baby_back_ribs: {name: Baby Back Ribs, category: Mains, description: "A rack of ribs cooked slowly and served with a glaze or sauce."}
+  baklava: {name: Baklava, category: Desserts, description: "A layered pastry cut into small pieces."}
+  beef_carpaccio: {name: Beef Carpaccio, category: Short eats, description: "Thin slices of raw beef served cold as a starter."}
+  beef_tartare: {name: Beef Tartare, category: Short eats, description: "Finely chopped raw beef shaped into a round and served as a starter."}
+  beet_salad: {name: Beet Salad, category: Short eats, description: "A cold salad built around sliced or cubed beets."}
+  beignets: {name: Beignets, category: Desserts, description: "Small fried pastries, served warm."}
+  bibimbap: {name: Bibimbap, category: Mains, description: "A Korean bowl dish with toppings arranged side by side, mixed before eating."}
+  bread_pudding: {name: Bread Pudding, category: Desserts, description: "A baked pudding made from bread, served warm in portions."}
+  breakfast_burrito: {name: Breakfast Burrito, category: Mains, description: "A rolled wrap with a breakfast filling."}
+  bruschetta: {name: Bruschetta, category: Short eats, description: "Toasted slices topped with a savoury topping, served as a starter."}
+  caesar_salad: {name: Caesar Salad, category: Short eats, description: "A classic salad tossed in a creamy dressing."}
+  cannoli: {name: Cannoli, category: Desserts, description: "Crisp Italian pastry tubes with a sweet creamy filling."}
+  caprese_salad: {name: Caprese Salad, category: Short eats, description: "An Italian salad of sliced layers served cold."}
+  carrot_cake: {name: Carrot Cake, category: Desserts, description: "A spiced carrot cake, served in slices."}
+  ceviche: {name: Ceviche, category: Short eats, description: "A chilled Latin American starter."}
+  cheese_plate: {name: Cheese Plate, category: Short eats, description: "A selection of cheeses served on a board with accompaniments."}
+  cheesecake: {name: Cheesecake, category: Desserts, description: "A rich cheesecake, served in slices."}
+  chicken_curry: {name: Chicken Curry, category: Mains, description: "Chicken cooked in a spiced curry sauce."}
+  chicken_quesadilla: {name: Chicken Quesadilla, category: Mains, description: "A folded and grilled wrap with a chicken filling, cut into wedges."}
+  chicken_wings: {name: Chicken Wings, category: Short eats, description: "Chicken wings cooked and coated in a sauce or seasoning."}
+  chocolate_cake: {name: Chocolate Cake, category: Desserts, description: "A layered chocolate cake, served in slices."}
+  chocolate_mousse: {name: Chocolate Mousse, category: Desserts, description: "A light whipped chocolate dessert served chilled."}
+  churros: {name: Churros, category: Desserts, description: "Fried Spanish pastry sticks, often served with a dip."}
+  clam_chowder: {name: Clam Chowder, category: Mains, description: "A thick, creamy soup with clams."}
+  club_sandwich: {name: Club Sandwich, category: Mains, description: "A stacked sandwich in layers, cut into triangles."}
+  crab_cakes: {name: Crab Cakes, category: Short eats, description: "Pan-fried patties of crab, often served with a dip."}
+  creme_brulee: {name: Crème Brûlée, category: Desserts, description: "A set custard with a crisp caramelised top."}
+  croque_madame: {name: Croque Madame, category: Mains, description: "A French grilled sandwich, served hot."}
+  cup_cakes: {name: Cupcakes, category: Desserts, description: "Small individual cakes, usually decorated."}
+  deviled_eggs: {name: Deviled Eggs, category: Short eats, description: "Halved eggs with a seasoned filling, served cold."}
+  donuts: {name: Donuts, category: Desserts, description: "Fried rings, glazed or topped."}
+  dumplings: {name: Dumplings, category: Short eats, description: "Parcels of dough with a filling, steamed or fried."}
+  edamame: {name: Edamame, category: Short eats, description: "Young beans in the pod, served as a snack."}
+  eggs_benedict: {name: Eggs Benedict, category: Mains, description: "A breakfast dish of poached eggs finished with a rich sauce."}
+  escargots: {name: Escargots, category: Short eats, description: "A French starter of cooked snails served in their shells."}
+  falafel: {name: Falafel, category: Short eats, description: "Fried savoury balls from the Middle East, served alone or in a wrap."}
+  filet_mignon: {name: Filet Mignon, category: Mains, description: "A thick, tender cut of steak, cooked and served whole."}
+  fish_and_chips: {name: Fish and Chips, category: Mains, description: "Battered fish served with chips."}
+  foie_gras: {name: Foie Gras, category: Short eats, description: "A rich French delicacy served in small portions as a starter."}
+  french_fries: {name: French Fries, category: Short eats, description: "Golden fried strips, served as a side or snack."}
+  french_onion_soup: {name: French Onion Soup, category: Mains, description: "An onion soup served hot with a toasted topping."}
+  french_toast: {name: French Toast, category: Desserts, description: "Soaked slices pan-fried until golden, often served sweet."}
+  fried_calamari: {name: Fried Calamari, category: Short eats, description: "Rings of calamari fried until crisp, served with a dip."}
+  fried_rice: {name: Fried Rice, category: Mains, description: "Rice stir-fried in a wok with seasoning."}
+  frozen_yogurt: {name: Frozen Yogurt, category: Desserts, description: "A chilled frozen yogurt dessert served in a cup or cone."}
+  garlic_bread: {name: Garlic Bread, category: Short eats, description: "Toasted bread with garlic, served warm as a side."}
+  gnocchi: {name: Gnocchi, category: Mains, description: "Small Italian dumplings served with a sauce."}
+  greek_salad: {name: Greek Salad, category: Short eats, description: "A Greek-style salad served cold."}
+  grilled_cheese_sandwich: {name: Grilled Cheese Sandwich, category: Mains, description: "A toasted sandwich with melted cheese."}
+  grilled_salmon: {name: Grilled Salmon, category: Mains, description: "A salmon fillet cooked on the grill."}
+  guacamole: {name: Guacamole, category: Short eats, description: "A Mexican dip, served as a side or starter."}
+  gyoza: {name: Gyoza, category: Short eats, description: "Japanese pan-fried dumplings, crisp on one side."}
+  hamburger: {name: Hamburger, category: Mains, description: "A patty in a soft bun with toppings."}
+  hot_and_sour_soup: {name: Hot and Sour Soup, category: Mains, description: "A Chinese soup with a hot and sour taste."}
+  hot_dog: {name: Hot Dog, category: Short eats, description: "A sausage in a long bun with toppings."}
+  huevos_rancheros: {name: Huevos Rancheros, category: Mains, description: "A Mexican breakfast dish served with a ranchero sauce."}
+  hummus: {name: Hummus, category: Short eats, description: "A smooth Middle Eastern dip."}
+  ice_cream: {name: Ice Cream, category: Desserts, description: "Scoops of ice cream served in a cup or cone."}
+  lasagna: {name: Lasagna, category: Mains, description: "A layered Italian bake, served in squares."}
+  lobster_bisque: {name: Lobster Bisque, category: Mains, description: "A smooth, creamy soup made with lobster."}
+  lobster_roll_sandwich: {name: Lobster Roll, category: Mains, description: "A soft roll with a lobster filling."}
+  macaroni_and_cheese: {name: Macaroni and Cheese, category: Mains, description: "Macaroni in a creamy cheese sauce, often baked."}
+  macarons: {name: Macarons, category: Desserts, description: "Small, colourful French biscuits sandwiched with a filling."}
+  miso_soup: {name: Miso Soup, category: Short eats, description: "A light Japanese soup made with miso."}
+  mussels: {name: Mussels, category: Mains, description: "Mussels cooked in their shells and served in a broth."}
+  nachos: {name: Nachos, category: Short eats, description: "Crisp chips with toppings, made for sharing."}
+  omelette: {name: Omelette, category: Mains, description: "A folded omelette, plain or with a filling."}
+  onion_rings: {name: Onion Rings, category: Short eats, description: "Rings of onion fried until crisp."}
+  oysters: {name: Oysters, category: Short eats, description: "Oysters served on the half shell."}
+  pad_thai: {name: Pad Thai, category: Mains, description: "A stir-fried Thai street food dish."}
+  paella: {name: Paella, category: Mains, description: "A Spanish dish cooked and served in a wide, shallow pan."}
+  pancakes: {name: Pancakes, category: Desserts, description: "A stack of soft pancakes, served with toppings."}
+  panna_cotta: {name: Panna Cotta, category: Desserts, description: "A set Italian cream dessert, served chilled."}
+  peking_duck: {name: Peking Duck, category: Mains, description: "Roast duck with crisp skin, served sliced."}
+  pho: {name: Pho, category: Mains, description: "A Vietnamese soup served in a large bowl."}
+  pizza: {name: Pizza, category: Mains, description: "A baked flatbread with toppings, served in slices."}
+  pork_chop: {name: Pork Chop, category: Mains, description: "A cooked pork chop served on the bone."}
+  poutine: {name: Poutine, category: Short eats, description: "A Canadian comfort dish, served hot."}
+  prime_rib: {name: Prime Rib, category: Mains, description: "A slow-roasted rib roast, carved into thick slices."}
+  pulled_pork_sandwich: {name: Pulled Pork Sandwich, category: Mains, description: "A soft bun filled with slow-cooked pulled pork."}
+  ramen: {name: Ramen, category: Mains, description: "A Japanese soup served in a deep bowl with toppings."}
+  ravioli: {name: Ravioli, category: Mains, description: "Filled Italian parcels served with a sauce."}
+  red_velvet_cake: {name: Red Velvet Cake, category: Desserts, description: "A red-coloured layered cake, served in slices."}
+  risotto: {name: Risotto, category: Mains, description: "A creamy Italian dish, slowly cooked and stirred."}
+  samosa: {name: Samosa, category: Short eats, description: "A fried triangular pastry with a savoury filling."}
+  sashimi: {name: Sashimi, category: Mains, description: "Thin slices served raw, Japanese style."}
+  scallops: {name: Scallops, category: Mains, description: "Seared scallops, often served in small portions."}
+  seaweed_salad: {name: Seaweed Salad, category: Short eats, description: "A Japanese-style seaweed salad served cold."}
+  shrimp_and_grits: {name: Shrimp and Grits, category: Mains, description: "A Southern US dish of shrimp served over grits."}
+  spaghetti_bolognese: {name: Spaghetti Bolognese, category: Mains, description: "Spaghetti served with a rich bolognese sauce."}
+  spaghetti_carbonara: {name: Spaghetti Carbonara, category: Mains, description: "Spaghetti in a creamy carbonara sauce."}
+  spring_rolls: {name: Spring Rolls, category: Short eats, description: "Thin rolled wrappers with a filling, fried or served soft."}
+  steak: {name: Steak, category: Mains, description: "A cut of steak, grilled or pan-fried."}
+  strawberry_shortcake: {name: Strawberry Shortcake, category: Desserts, description: "A layered cake with strawberries."}
+  sushi: {name: Sushi, category: Mains, description: "Japanese rolls and pieces, served in sets."}
+  tacos: {name: Tacos, category: Mains, description: "Folded shells with a filling and toppings."}
+  takoyaki: {name: Takoyaki, category: Short eats, description: "Japanese round batter balls cooked in a moulded pan."}
+  tiramisu: {name: Tiramisu, category: Desserts, description: "A layered Italian dessert served chilled."}
+  tuna_tartare: {name: Tuna Tartare, category: Short eats, description: "Finely chopped raw tuna, served as a starter."}
+  waffles: {name: Waffles, category: Desserts, description: "Crisp grid-patterned waffles, served with toppings."}
+  # Not a dish: the owner gets a warning only, never a suggestion.
+  not_food: {name: null, category: null, description: null}

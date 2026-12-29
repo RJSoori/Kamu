@@ -1,0 +1,7 @@
+# Photos and model files never go into Git.
+data/
+models/
+*.onnx
+*.pt
+*.pth
+reports/gemini_replies/
