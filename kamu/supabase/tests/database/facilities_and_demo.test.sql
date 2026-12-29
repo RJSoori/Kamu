@@ -185,7 +185,9 @@ where id = '00000000-0000-0000-0000-0000000000c1';
 
 select is(
   (select array_agg(name order by name) from match_restaurants(
-    array_fill(0.1, array[384])::vector, 10, null, null, array['pool_table'])),
+    array_fill(0.1, array[384])::vector, 10, null, null, array['pool_table'])
+   -- only this file's fixtures: a loaded demo dataset has pool tables too
+   where name in ('Owner Cafe', 'Pool Hall 2')),
   array['Pool Hall 2'],
   'the facilities filter keeps only places that have them'
 );
