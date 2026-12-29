@@ -48,7 +48,18 @@ When the confidence is under the limit (0.58), the result counts as **unsure**. 
 
 ## Our model vs Gemini
 
-See `reports/gemini_comparison.md`.
+Same 100 test photos, one each from 100 classes. Gemini: `gemini-3.5-flash-lite`, a fixed version, temperature 0, the same class list plus "unsure" (`reports/gemini_comparison.md`).
+
+| | Our model | Gemini |
+|---|---|---|
+| Top-1 accuracy | 83% | **96%** |
+| Macro F1 | 0.782 | **0.950** |
+| Unsure | 25% | 1% |
+| Correct when it answered | 94.7% | 97.0% |
+| Median / p95 time per photo | **112 / 145 ms** (laptop CPU) | 2.9 / 7.0 s (over the internet) |
+| Cost per 1,000 photos | **$0** to run (hosting is separate) | $0.50 at paid prices ($0 on the free tier, within its quota) |
+
+**Gemini is more accurate on its own.** As Kamu uses them, with our model when sure and Gemini only when unsure, 93 of 100 are right and Gemini is needed for only 25 of 100 photos. That keeps most uploads fast, free and inside the free quota. Food-101 has been public since 2014, so Gemini may have seen these photos in its training; our model never saw the test photos. With 100 photos, one photo is one percentage point.
 
 ## Limits
 
