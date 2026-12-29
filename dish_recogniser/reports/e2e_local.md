@@ -16,3 +16,15 @@
 
 Times are the whole Edge Function call on this laptop (`latency_ms` in the log).
 Test photos came from the held-out test split, picked by their saved test-set scores.
+
+## Through the one-command demo (`python demo.py`, 2026-12-29)
+
+Same photos, with everything started by `demo.py` (local Supabase, Edge Functions served with `functions/.env.local`, model service, both apps):
+
+| Photo | Source | Result | Logged time |
+|---|---|---|---|
+| food_sure.jpg | model | Pizza | 346 ms |
+| not_food.jpg | model | not food warning | 179 ms |
+| unsure.jpg | gemini | Corn Ramen | 2,064 ms |
+
+Owner portal (3001), customer site (3000) and `/health` (8000) answered; `/dashboard` redirects to login when signed out. The owner screen itself was not clicked through in a browser.

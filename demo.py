@@ -2,7 +2,8 @@
 
   python demo.py
 
-1. Local Supabase (Docker must be running): database, auth, storage, Edge Functions.
+1. Local Supabase (Docker must be running): database, auth, storage, and the Edge
+   Functions served with kamu/supabase/functions/.env.local (Gemini key, model secret).
    A local demo owner (demo.owner@kamu.local) with one restaurant is created if missing.
 2. The dish model service on http://127.0.0.1:8000 (dish_recogniser/models must exist).
 3. The owner portal on http://localhost:3001 and the customer site on http://localhost:3000,
@@ -94,6 +95,9 @@ def main() -> None:
             cwd=ROOT, env={**os.environ, "DISH_SERVICE_SECRET": secret, "MODEL_DIR": str(ROOT / "dish_recogniser/models")}))
         if not wait_for(f"http://127.0.0.1:{SERVICE_PORT}/health", 60):
             sys.exit("The model service didn't start.")
+
+        # `supabase start` alone doesn't pass functions/.env.local to the Edge Functions; serve does.
+        children.append(subprocess.Popen([cli, "functions", "serve", "--env-file", str(FUNCTIONS_ENV)], cwd=ROOT / "kamu"))
 
         npm = "npm.cmd" if os.name == "nt" else "npm"
         # Process env beats .env.local in Next.js, so the apps use local Supabase.
