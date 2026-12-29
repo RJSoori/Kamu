@@ -3,6 +3,7 @@
   python demo.py
 
 1. Local Supabase (Docker must be running): database, auth, storage, Edge Functions.
+   A local demo owner (demo.owner@kamu.local) with one restaurant is created if missing.
 2. The dish model service on http://127.0.0.1:8000 (dish_recogniser/models must exist).
 3. The owner portal on http://localhost:3001 and the customer site on http://localhost:3000,
    both pointed at the LOCAL Supabase (the live keys in .env.local are not used).
@@ -75,6 +76,11 @@ def main() -> None:
     subprocess.run([cli, "start"], cwd=ROOT / "kamu", check=True)
     status = json.loads(subprocess.run([cli, "status", "-o", "json"], cwd=ROOT / "kamu",
                                        capture_output=True, text=True, check=True).stdout)
+    # A local demo owner with an approved account and one restaurant (local stack only).
+    sys.path.insert(0, str(ROOT / "dish_recogniser/tests"))
+    from e2e_local import EMAIL, PASSWORD, demo_owner
+    demo_owner(status["API_URL"], status["ANON_KEY"], status["SERVICE_ROLE_KEY"])
+
     local_env = {
         "NEXT_PUBLIC_SUPABASE_URL": status["API_URL"],
         "NEXT_PUBLIC_SUPABASE_ANON_KEY": status["ANON_KEY"],
@@ -96,7 +102,7 @@ def main() -> None:
 
         wait_for("http://localhost:3001", 120)
         print("\nReady:")
-        print("  Owner portal   http://localhost:3001  (add a menu item and upload a dish photo)")
+        print(f"  Owner portal   http://localhost:3001  (sign in as {EMAIL} / {PASSWORD}, open the menu, upload a dish photo)")
         print("  Customer site  http://localhost:3000")
         print(f"  Model service  http://127.0.0.1:{SERVICE_PORT}/health")
         print(f"  Emails (sign-in links)  {status.get('INBUCKET_URL') or status.get('MAILPIT_URL') or 'see supabase status'}")
